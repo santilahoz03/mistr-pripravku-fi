@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<title>Pintakäsittelyopas</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+
+.cover { page-break-after: always; background: #14181C; width: 210mm; height: 297mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30mm 25mm; }
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 26pt; font-weight: 900; color: #FFC21A; letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 12pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+
+.page { page-break-after: always; width: 210mm; min-height: 297mm; padding: 0; display: flex; flex-direction: column; }
+.page-last { page-break-after: avoid; }
+.page-header { background: #14181C; color: #FFC21A; padding: 8pt 14pt; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+
+h1 { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 12pt; }
+h2 { font-size: 13pt; font-weight: 700; color: #14181C; margin: 14pt 0 8pt; border-left: 4px solid #FFC21A; padding-left: 8pt; }
+h3 { font-size: 11pt; font-weight: 700; color: #14181C; margin: 10pt 0 5pt; }
+p { font-size: 10.5pt; line-height: 1.65; color: #333A42; margin: 0 0 8pt; }
+ul { margin: 0 0 10pt 0; padding-left: 18pt; }
+ul li { font-size: 10.5pt; line-height: 1.6; color: #333A42; margin-bottom: 4pt; }
+
+.info-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.info-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.info-box p, .info-box ul { margin: 0; font-size: 10pt; }
+
+.tip-box { background: #EBF4FF; border: 1px solid #BDD8F5; border-left: 4px solid #5B9BFF; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.tip-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #5B9BFF; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.tip-box p { margin: 0; font-size: 10pt; }
+
+.warn-box { background: #FFF8E7; border: 1px solid #FFDC80; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 10pt 0; }
+.warn-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #8A6900; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.warn-box p { margin: 0; font-size: 10pt; }
+
+.method-card { background: #fff; border: 1px solid #E1D9C8; border-radius: 8pt; padding: 12pt 14pt; margin: 8pt 0; }
+.method-name { font-size: 13pt; font-weight: 700; color: #14181C; margin: 0 0 2pt; }
+.method-tags { display: flex; gap: 5pt; flex-wrap: wrap; margin: 4pt 0 8pt; }
+.tag { font-size: 7.5pt; padding: 2pt 6pt; border-radius: 3pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tag-easy { background: #D4F7E0; color: #0A6B2E; }
+.tag-mid { background: #FFF3CD; color: #8A6900; }
+.tag-hard { background: #FDECEA; color: #9B2020; }
+.tag-indoor { background: #E8EFF5; color: #2C4A66; }
+.tag-outdoor { background: #E8F5E9; color: #2E7D32; }
+.tag-fast { background: #F0E8FF; color: #5B2D8A; }
+
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 10pt; }
+.steps li { counter-increment: step; padding: 7pt 10pt 7pt 38pt; position: relative; border-bottom: 1px solid #E1D9C8; font-size: 10.5pt; line-height: 1.6; color: #333A42; }
+.steps li:last-child { border-bottom: none; }
+.steps li::before { content: counter(step); position: absolute; left: 10pt; top: 7pt; background: #FFC21A; color: #14181C; font-size: 9pt; font-weight: 900; width: 20pt; height: 20pt; border-radius: 50%; text-align: center; line-height: 20pt; }
+
+.grit-row { display: flex; align-items: center; gap: 8pt; padding: 5pt 0; border-bottom: 1px solid #E1D9C8; }
+.grit-num { font-size: 11pt; font-weight: 700; color: #5B9BFF; width: 50pt; }
+.grit-desc { font-size: 10pt; color: #4A5259; flex: 1; }
+
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+
+.section-label { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #5B9BFF; font-family: 'Courier New', monospace; font-weight: 700; margin: 0 0 8pt; border-bottom: 1px solid #E1D9C8; padding-bottom: 4pt; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; }
+</style>
+</head>
+<body>
+
+<!-- KANSI -->
+<div class="cover">
+  <div class="cover-brand">Jigimestari · Pintakäsittelyopas</div>
+  <div class="cover-border">
+    <div class="cover-title">Pintakäsittely-<br>opas</div>
+    <div class="cover-sub">Raakapuusta täydelliseen pintaan</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Hiominen, öljyt, lakat, vaha, petsit — askel askeleelta.<br>Käytännön opas kotipajalle.</div>
+  </div>
+</div>
+
+<!-- SIVU 1: JOHDANTO -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas</span><span class="page-header-num">1</span></div>
+  <div class="page-content">
+    <h1>Pintakäsittely ei ole vain estetiikkaa</h1>
+    <p>Ilman pintakäsittelyä puu imee kosteutta, tahriintuu, kuivuu ja halkeiluu. Oikea käsittely suojaa koko projektia ja pidentää sen käyttöikää vuosilla tai vuosikymmenillä.</p>
+    <p>Tämä opas vie sinut ensiaskeleesta — hiomispaperista — lopulliseen kiiltävään tai mattapintaan. Se auttaa valitsemaan oikean lähestymistavan jokaiseen projektityyppiin.</p>
+    <div class="info-box">
+      <div class="info-box-title">Mitä tämä opas sisältää</div>
+      <ul>
+        <li>Hiominen askel askeleelta (karkeus, tekniikka, virheet)</li>
+        <li>Pintakäsittelyjen yleiskatsaus: öljyt, lakat, vaha, petsit</li>
+        <li>Oikean käsittelyn valinta jokaiselle projektille</li>
+        <li>Levitys: tekniikat jokaiselle menetelmälle</li>
+        <li>Välikerrosten hiominen ja monikerrosverhous</li>
+        <li>Yleiset virheet ja niiden korjaaminen</li>
+        <li>Turvallisuus kemikaaleilla työskenneltäessä</li>
+      </ul>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 2: HIOMINEN — KARKEUS -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Hiominen</span><span class="page-header-num">2</span></div>
+  <div class="page-content">
+    <h1>Hiominen — kaiken perusta</h1>
+    <p>Ilman kunnollista hiomista ei synny hyvää pintaa. Lakka tai öljy korostaa jokaisen naarmun ja epätasaisuuden — ei peitä niitä.</p>
+    <h2>Karkeusasteikko</h2>
+    <div class="grit-row"><span class="grit-num">P60–P80</span><span class="grit-desc">Karkea — poistaa materiaalia, tasoittaa epätasaisuudet, korjaa virheet. Jättää aina näkyvät jäljet.</span></div>
+    <div class="grit-row"><span class="grit-num">P100–P120</span><span class="grit-desc">Keskikarkea — normaali aloituskarkeus valmistuville pinnoille. Poistaa karkean hiomisen jäljet.</span></div>
+    <div class="grit-row"><span class="grit-num">P150</span><span class="grit-desc">Hieno — normaali lopetuskarkeus öljyille ja petseille. Sileä pinta ilman näkyviä uria.</span></div>
+    <div class="grit-row"><span class="grit-num">P180</span><span class="grit-desc">Erittäin hieno — lakoille ja selväpiirteisille puille (saksanpähkinä, kirsikka).</span></div>
+    <div class="grit-row"><span class="grit-num">P220–P240</span><span class="grit-desc">Ultrahieno — välikerrosten hiominen lakan tai kovavahaoöljyn kerrosten välillä.</span></div>
+    <div class="grit-row" style="border:none;"><span class="grit-num">P320+</span><span class="grit-desc">Kiillotus — lakoille viimeistelyyn. Ei käytetä normaalisti öljyille.</span></div>
+    <div class="tip-box">
+      <div class="tip-box-title">Perusohje</div>
+      <p>Älä koskaan hyppää yli enempää kuin yhden karkeusasteen (P80 → P120 → P180). P80:sta P180:een hyppääminen ei toimi — P80:n syvät urat vain peittyvät, lakka paljastaa ne sitten.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 3: HIOMISTEKNIIKKA -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Hiomistekniikka</span><span class="page-header-num">3</span></div>
+  <div class="page-content">
+    <h1>Hiomistekniikka</h1>
+    <h2>Käsin hiominen</h2>
+    <p>Hio aina puun syiden suuntaisesti. Poikittaishiontaa vain P80–P100 nopeaan tasoittamiseen, sitten heti syiden suuntaan. Käytä hiomispalikkaa — korkki- tai muovipala hiomispaperin alla estää sormenpaineen epätasaisuuden.</p>
+    <h2>Epäkeskohiomakone (ROS)</h2>
+    <p>Paras valinta suurille pinnoille. Hiomakone estää itse kuvioitumisen — liikuta sitä hitaasti pinnalla ilman painetta. Mitä hitaampi liike, sitä parempi tulos. Viimeistele aina P150 tai P180 käsin syiden suuntaisesti.</p>
+    <div class="info-box">
+      <div class="info-box-title">Vaiheistus askel askeleelta</div>
+      <ol style="margin:0;padding-left:16pt;font-size:10pt;line-height:1.7;">
+        <li>Aloita P100 tai P120 (uudelle käsitellylle puulle)</li>
+        <li>Siirry P150:een syiden suuntaan</li>
+        <li>Pyyhi liinalla (poista pöly)</li>
+        <li>Kostuta sienellä — puu "nousee" (syyt avautuvat)</li>
+        <li>Kuivumisen jälkeen kevyesti P180 syiden suuntaan</li>
+        <li>Pyyhi puhtaalla liinalla tai paineilmalla</li>
+        <li>Levitä ensimmäinen pintakäsittelykerros</li>
+      </ol>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Varoitus — puun nouseminen</div>
+      <p>Sienellä kosteuttamisen jälkeen puun TÄYTYY kuivua kokonaan (väh. 1 tunti) ennen pintakäsittelyn levittämistä. Kostea puu lakan alla = taatut ongelmat.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 4: ÖLJYT -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Öljyt</span><span class="page-header-num">4</span></div>
+  <div class="page-content">
+    <h1>Öljypintakäsittelyt</h1>
+    <div class="method-card">
+      <div class="method-name">Pellavaöljy (raaka ja keitetty)</div>
+      <div class="method-tags"><span class="tag tag-easy">Helppo</span><span class="tag tag-indoor">Sisätilat</span></div>
+      <p>Luonnollisin vaihtoehto. Tunkeutuu syvälle puuhun, korostaa luonnollisen kuvion. Raaka öljy kuivuu erittäin hitaasti (päiviä). Keitetty kuivuu 24 tunnissa. Tulos: matta luonnollinen ilme.</p>
+      <p><strong>Levitys:</strong> levitä liinalla tai siveltimellä, anna imeytyä 15–20 minuuttia, pyyhi ylimäärä pois. Toista 3–5 kertaa kuivumisaikojen välein.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Kovavahaoöljy (Osmo, Rubio, Bona)</div>
+      <div class="method-tags"><span class="tag tag-mid">Keskitaso</span><span class="tag tag-indoor">Sisätilat</span></div>
+      <p>Yhdistää öljyn tunkeutumisen vahan suojaukseen. Kestää vettä ja tahroja, helposti korjattavissa. Standardi lattioille ja huonekaluille. Kallis mutta kestää vuosia.</p>
+      <p><strong>Levitys:</strong> ohut kerros liinalla syiden suuntaan, pyyhi ylimäärä pois 30 minuutissa. 24 tunnin jälkeen toinen kerros tai välikerrosten hiominen P220.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Teaköljy ja ulkotilaöljyt</div>
+      <div class="method-tags"><span class="tag tag-easy">Helppo</span><span class="tag tag-outdoor">Ulkotilat</span></div>
+      <p>Erityisesti ulkokäyttöön formuloitu — terassit, puutarhahuonekalut. Sisältää UV-suodattimia. Levitetään helposti, mutta vaatii vuosittaisen uusimisen.</p>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Turvallisuus — öljyliinat</div>
+      <p>Öljyiset liinat voivat syttyä itsestään palamaan! Levitä käytön jälkeen tasaiselle alustalle tai laita astiaan veden kanssa. Älä koskaan säilytä rypistettynä suljetussa astiassa.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 5: LAKAT -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Lakat</span><span class="page-header-num">5</span></div>
+  <div class="page-content">
+    <h1>Lakat ja läpinäkyvät pinnoitteet</h1>
+    <div class="method-card">
+      <div class="method-name">Vesiohenteinen lakka (akrylaatti)</div>
+      <div class="method-tags"><span class="tag tag-easy">Helppo</span><span class="tag tag-fast">Nopea kuivuminen</span><span class="tag tag-indoor">Sisätilat</span></div>
+      <p>Nopea kuivuminen (1–2 tuntia), vähän hajua, helppo puhdistus. Ei luo yhtä syvää kiiltoa kuin perinteiset lakat. Ihanteellinen aloittelijoille ja sisähuonekaluille.</p>
+      <p><strong>Levitys:</strong> siveltimellä tai rullalla. Hio (P220) jokaisen kerroksen välillä. Väh. 3 kerrosta kestävään pintaan.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Polyuretaanilakka (PU)</div>
+      <div class="method-tags"><span class="tag tag-mid">Keskitaso</span><span class="tag tag-indoor">Sisätilat</span><span class="tag tag-outdoor">Ulkotilat</span></div>
+      <p>Kestävin pintakerros. Kova, kemikaalinkestävä, pitkä käyttöikä. Haju, pidempi kuivuminen (4–8 tuntia), vaatii tuuletuksen. Lattioille, keittiötasoille, työtasoille.</p>
+      <p><strong>Levitys:</strong> sivellin tai ruiskutin. Välikerrosten hiominen P220 jokaisen kerroksen jälkeen. Vähintään 2–3 kerrosta.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Sellakka (French polish)</div>
+      <div class="method-tags"><span class="tag tag-hard">Vaativa</span><span class="tag tag-indoor">Vain sisätilat</span></div>
+      <p>Luonnollinen hartsi. Kaunis syvä kiilto, mutta herkkä vedelle ja alkoholille. Koristeellisille kappaleille ja restauroinnille. Levitetään erityisellä tampoonilla pyörivin liikkein.</p>
+    </div>
+    <div class="tip-box">
+      <div class="tip-box-title">Sivellin vai ruiskutin?</div>
+      <p>Kotipajalle: laadukas synteettinen sivellin riittää 90 % töihin. Ruiskutin antaa tasaisemman tuloksen, mutta vaatii enemmän valmistelua (peittämistä) ja harjoittelua.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 6: VAHA, PETSIT, VÄRIAINEET -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Vaha, petsit</span><span class="page-header-num">6</span></div>
+  <div class="page-content">
+    <div class="section-label">Muut pintakäsittelyt</div>
+    <div class="method-card">
+      <div class="method-name">Vahaaminen (mehiläisvaha, karnaubavaha)</div>
+      <div class="method-tags"><span class="tag tag-easy">Helppo</span><span class="tag tag-indoor">Sisätilat</span></div>
+      <p>Luonnollinen suojaus, kaunis matta kiilto. Sopii jiigien liukupinnoille (ohjauslistat, kelkat). Koristeellisille kappaleille. Heikko kosteus- ja lämpötilankesto — ei sovellu keittiötasoille.</p>
+      <p><strong>Levitys:</strong> hiero liinalla syiden suuntaan, anna imeytyä 10–15 minuuttia, kiillota puhtaalla liinalla.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Peittolakka (pigmentoitu tai läpinäkyvä)</div>
+      <div class="method-tags"><span class="tag tag-easy">Helppo</span><span class="tag tag-outdoor">Ulko- ja sisätilat</span></div>
+      <p>Tunkeutuu puuhun ja jättää pigmentin — säilyttää kuvion, lisää sävyn. Ulko- ja sisäkäyttöön. Helpoin tapa muuttaa väriä peittämättä kuviota.</p>
+      <p><strong>Levitys:</strong> sivellin tai sieni. Pyyhi ylimäärä aina pois — vedon loppupäähän jäävät läikät näyttävät rumilta.</p>
+    </div>
+    <div class="method-card">
+      <div class="method-name">Puunpeitsausaine (vesipohjainen tai liuotinpohjainen)</div>
+      <div class="method-tags"><span class="tag tag-mid">Keskitaso</span><span class="tag tag-indoor">Sisätilat</span></div>
+      <p>Värjää puun peittämättä kuviota. Vesipohjainen peitsausaine nostaa syitä — hio P220 kuivumisen jälkeen. Liuotinpohjainen kuivuu nopeasti, vähemmän syiden nousemista. Lisää aina suojakerros peittauksen jälkeen (lakka tai öljy).</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Käsittelyjen yhdistelmät</div>
+      <p>Peitsaus + lakka = väri maksimaalisen suojauksella.<br>
+      Peitsaus + öljy = väri luonnollisella ilmeellä.<br>
+      Öljy + vaha = maksimaalinen luonnollisuus, minimaalinen suojaus.<br>
+      PU-lakka = maksimaalinen suojaus, vähemmän luonnollisuutta.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 7: VALINTA PROJEKTILLE -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Valinta</span><span class="page-header-num">7</span></div>
+  <div class="page-content">
+    <h1>Mikä käsittely sopii projektillesi?</h1>
+    <div class="info-box">
+      <div class="info-box-title">Keittiötaso / työtaso</div>
+      <p>→ <strong>Kovavahaoöljy</strong> (Osmo 3032) tai <strong>PU-lakka</strong>. Vaatii veden-, lämmön- ja tahrankestävyyttä. Öljy on helpommin korjattavissa (lisää kerros); lakka kestää pidempään.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Sisähuonekalut</div>
+      <p>→ <strong>Pellavaöljy</strong> tai <strong>kovavahaoöljy</strong> luonnolliseen ulkonäköön. <strong>Akrylaattilakka</strong> parempaan suojaukseen. Tummille puille (saksanpähkinä) — öljy yksinäänkin riittää.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Puutarhahuonekalut / ulko-osat</div>
+      <p>→ <strong>Teaköljy</strong> tai <strong>UV-suodattimella varustettu peittolakka</strong>. Uusi vuosittain tai kahden vuoden välein. Ilman suojausta ulkopuu harmistuu 1–2 vuodessa.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Jiigit ja pajtyökalut</div>
+      <p>→ <strong>Vaha</strong> liukupinnoille (kelkat, ohjauslistat). <strong>Pellavaöljy</strong> kahvoihin ja varsiin. Tarkkuusjiigit eivät tarvitse kaunista pintaa — niiden täytyy liukua.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Puiset lelut ja lasten esineet</div>
+      <p>→ <strong>VAIN myrkyttömät käsittelyt</strong> — pellavaöljy, mehiläisvaha tai sertifioidut lastenöljyt. Ei liuotinlakkoja.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Koristeelliset kappaleet</div>
+      <p>→ Peitsaus + lakka väriä ja suojausta varten. Tai sellakka maksimaalista syvyyttä varten. Riippuu mieltymyksestä — matta vai kiiltävä?</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 8: VIRHEET JA KORJAUKSET -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Virheet ja korjaukset</span><span class="page-header-num">8</span></div>
+  <div class="page-content">
+    <h1>Yleiset virheet ja niiden korjaaminen</h1>
+    <h2>Lakkausongelmat</h2>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Ilmakuplat lakassa</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Syy:</strong> Liian nopea levitys tai lakka on sekoitettu liikaa.<br><strong>Korjaus:</strong> Kuivumisen jälkeen kevyesti P320, uusi kerros hitaampana ja pienemmällä paineella.</p>
+    </div>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Pöly lakassa</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Syy:</strong> Paja ei ollut riittävän puhdas. Pöly laskeutui lakan kuivuessa.<br><strong>Korjaus:</strong> Kuivumisen jälkeen kevyesti P320–P400, uusi kerros puhtaammassa ympäristössä tai ulkona.</p>
+    </div>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Lakka irtoilee</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Syy:</strong> Puu ei ollut kuivaa tai se oli likainen (rasva, öljy käsistä).<br><strong>Korjaus:</strong> Hio paljaaseen puuhun asti, puhdista asetoonilla, levitä uudelleen.</p>
+    </div>
+    <h2>Öljyongelmat</h2>
+    <div class="method-card" style="margin-bottom:8pt;">
+      <div class="method-name" style="font-size:11pt;">Öljy ei kuivu / tahmeus</div>
+      <p style="margin:0;font-size:10pt;color:#4A5259;"><strong>Syy:</strong> Liian paksu kerros, matala lämpötila tai liikaa öljyä pinnalla.<br><strong>Korjaus:</strong> Pyyhi ylimäärä mineraalitärpättiin kostutetulla liinalla, anna kuivua.</p>
+    </div>
+    <div class="tip-box" style="margin-top:12pt;">
+      <div class="tip-box-title">Yleinen periaate</div>
+      <p>90 % pintakäsittelyongelmista aiheuttaa: likainen tai kostea puu, liian paksu kerros tai riittämätön hiomisvalmistelu. Tarkista nämä kolme asiaa ja tulokset paranevat dramaattisesti.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 9: KERROKSET JA VÄLIKERROSTEN HIOMINEN -->
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Kerrokset</span><span class="page-header-num">9</span></div>
+  <div class="page-content">
+    <h1>Monikerrosverhous — näin se tehdään</h1>
+    <p>Yksi kerros ei koskaan riitä täyteen suojaukseen. Jokainen kerros on ohut — enemmän kerroksia = vahvempi suojaus ja syvempi tulos.</p>
+    <h2>Välikerrosten hiominen</h2>
+    <p>Jokaisen lakka- tai kovavahaoöljykerroksen välillä tarvitaan kevyt välikerrosten hiominen. Tavoite: poistaa pölyhiukkaset, ilmakuplat ja levityksestä johtuvat epätasaisuudet — ei poistaa kerrosta.</p>
+    <div class="info-box">
+      <div class="info-box-title">Välikerrosten hiominen — karkeus</div>
+      <p>Vesiohenteinen lakka: P220 tai P240<br>
+      PU-lakka: P220–P320<br>
+      Kovavahaoöljy: P220–P280<br>
+      Luonnollinen öljy: välikerrosten hiominen ei tarpeen</p>
+    </div>
+    <h2>Tyypillinen menettely huonekaluille (lakka)</h2>
+    <ol class="steps">
+      <li>Hio P150:een, kostuta sienellä, kuivuta, P180</li>
+      <li>1. lakkakerros — laimennettu 10 % vedellä tai tärpätillä (riippuu lajista)</li>
+      <li>Kuivuta (valmistajan ohjeen mukaan), P220 — kevyesti, ilman painetta</li>
+      <li>2. lakkakerros — normaali koostumus</li>
+      <li>Kuivuta, P240 välikerrosten hiominen</li>
+      <li>3. lakkakerros — viimeinen, ohut</li>
+      <li>Täydellisen kuivumisen jälkeen (24–48 h): P320 tai ohut vaha lopulliseen kiiltoon</li>
+    </ol>
+    <div class="tip-box">
+      <div class="tip-box-title">Ensimmäisen kerroksen laimentaminen</div>
+      <p>Laimennettu ensimmäinen kerros tunkeutuu paremmin puuhun ja toimii pohjana. Vähemmän paksu kerros = vähemmän kuplia, parempi tarttuvuus seuraaville kerroksille.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+<!-- SIVU 10: TURVALLISUUS + LOPETUS -->
+<div class="page page-last">
+  <div class="page-header"><span class="page-header-title">Pintakäsittelyopas · Turvallisuus</span><span class="page-header-num">10</span></div>
+  <div class="page-content">
+    <h1>Turvallisuus kemikaalien kanssa</h1>
+    <div class="warn-box">
+      <div class="warn-box-title">Öljyliinat — tulipalovaara</div>
+      <p>Öljyllä tai kovavahaoöljyllä kastetut liinat voivat syttyä itsestään palamaan, jos ne ovat rypistettynä. Aina: levitä tasaiselle alustalle tai laita rypistettynä kannelliseen astiaan veden kanssa. Kuivumisen jälkeen turvallista hävittää.</p>
+    </div>
+    <div class="warn-box">
+      <div class="warn-box-title">Lakat ja liuottimet</div>
+      <p>Työskentele hyvin tuuletetussa tilassa. Suojanaamari orgaanisten höyryjen suodattimella. Ei avotulta lähellä.</p>
+    </div>
+    <div class="info-box" style="margin-top:14pt;">
+      <div class="info-box-title">Pintakäsittelyn perusvarustus</div>
+      <p>• Hiomispaperit P120, P150, P180, P220<br>
+      • Hiomapalíkka<br>
+      • Puhtaat puuvillalifflat (ei synteettisiä)<br>
+      • Laadukas synteettinen sivellin (1 laatu vastaa hintaa)<br>
+      • Kovavahaoöljy tai pellavaöljy<br>
+      • Akrylaattilakka yleiskäyttöön<br>
+      • Vaha jiigien liukupinnoille</p>
+    </div>
+    <div class="closing" style="padding:20pt 0 0;">
+      <div class="closing-check">✓</div>
+      <div class="closing-title">Nyt tiedät, mitä tehdä.</div>
+      <p class="closing-p">Oikea pintakäsittely tekee keskinkertaisesta projektista projektin, josta olet ylpeä. Jigimestarin suunnitelmat kertovat aina, mitä käsittelyä suosittelemme.</p>
+      <div class="closing-brand">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Pintakäsittelyopas</div>
+</div>
+
+</body>
+</html>

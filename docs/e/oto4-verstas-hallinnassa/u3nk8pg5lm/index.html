@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<title>Verstas Hallinnassa — 30 Pohjaa ja Lomaketta</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Montserrat', Arial, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+:root { --dark:#14181C; --gold:#FFC21A; --paper:#F4EFE4; --mid:#2A3240; --light-text:#C8D0DC; --blue:#5B9BFF; --green:#2ECC71; }
+.cover { page-break-after: always; background: var(--dark); width: 210mm; height: 297mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24mm 20mm; }
+.cover-eyebrow { font-size: 8pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 28pt; }
+.cover-box { border: 2px solid var(--gold); padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 30pt; font-weight: 900; color: var(--gold); letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; margin: 0 0 10pt; }
+.cover-sub { font-size: 13pt; color: var(--light-text); font-style: italic; margin: 0 0 18pt; }
+.cover-divider { width: 50pt; height: 2px; background: var(--gold); margin: 18pt auto; }
+.cover-stats { display: flex; justify-content: center; gap: 16pt; margin: 10pt 0 0; }
+.stat-box { background: var(--mid); border-radius: 6pt; padding: 10pt 14pt; text-align: center; min-width: 60pt; }
+.stat-num { font-size: 20pt; font-weight: 900; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--light-text); margin-top: 4pt; }
+.page { page-break-after: always; width: 210mm; min-height: 297mm; display: flex; flex-direction: column; }
+.page-last { page-break-after: avoid; }
+.page-header { background: var(--dark); padding: 7pt 14pt; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.brand { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.doc-title { font-size: 7.5pt; color: var(--light-text); font-style: italic; }
+.page-num { font-size: 7.5pt; color: var(--light-text); font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7pt; color: #7A838A; padding: 5pt 14pt 8pt; border-top: 1px solid #DDD5C0; }
+.cat-heading { display: flex; align-items: center; gap: 10pt; margin: 0 0 14pt; padding-bottom: 8pt; border-bottom: 2px solid var(--gold); }
+.cat-letter { background: var(--gold); color: var(--dark); font-size: 18pt; font-weight: 900; width: 32pt; height: 32pt; display: flex; align-items: center; justify-content: center; border-radius: 4pt; flex-shrink: 0; }
+.cat-name { font-size: 14pt; font-weight: 900; color: var(--dark); }
+.cat-desc { font-size: 9pt; color: #4A5259; }
+.tmpl-grid { display: flex; flex-direction: column; gap: 7pt; }
+.tmpl-item { background: #fff; border: 1px solid #E1D9C8; border-radius: 6pt; padding: 9pt 12pt; display: flex; align-items: flex-start; gap: 10pt; }
+.tmpl-code { font-size: 8.5pt; font-weight: 900; color: var(--gold); min-width: 30pt; font-family: 'Courier New', monospace; padding-top: 1pt; }
+.tmpl-body { flex: 1; }
+.tmpl-name { font-size: 10.5pt; font-weight: 700; color: var(--dark); margin: 0 0 2pt; }
+.tmpl-desc { font-size: 8pt; color: #5B6D7A; }
+.print-page { background: #fff; border: 2px dashed #E1D9C8; border-radius: 8pt; padding: 20pt; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 160pt; text-align: center; }
+.print-title { font-size: 14pt; font-weight: 900; color: var(--dark); margin: 0 0 8pt; }
+.print-sub { font-size: 9pt; color: #4A5259; margin: 0 0 14pt; }
+.print-fields { width: 100%; display: flex; flex-direction: column; gap: 8pt; }
+.pf-row { display: flex; gap: 10pt; }
+.pf-col { flex: 1; }
+.pf-label { font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #7A838A; margin-bottom: 3pt; }
+.pf-line { height: 18pt; border-bottom: 1.5px solid #C0B9A8; }
+.pf-box { height: 18pt; border: 1.5px solid #C0B9A8; border-radius: 2pt; }
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-icon { font-size: 42pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: var(--dark); margin: 0 0 14pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 24pt; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">Jigimestari · OTO 4</div>
+  <div class="cover-box">
+    <div class="cover-title">Verstas Hallinnassa</div>
+    <div class="cover-sub">30 Pohjaa ja Lomaketta</div>
+    <div class="cover-divider"></div>
+    <div class="cover-stats">
+      <div class="stat-box"><div class="stat-num">30</div><div class="stat-label">Pohjaa</div></div>
+      <div class="stat-box"><div class="stat-num">5</div><div class="stat-label">Kategoriaa</div></div>
+      <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Järjestystä</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Verstas hallinnassa · 30 pohjaa</span><span class="page-num">1</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">A</div>
+      <div><div class="cat-name">Leikkauslistat</div><div class="cat-desc">Pohjat A1–A6 · Materiaalilaskelmat ja leikkausluettelot</div></div>
+    </div>
+    <div class="tmpl-grid">
+      <div class="tmpl-item"><div class="tmpl-code">A1</div><div class="tmpl-body"><div class="tmpl-name">Standardileikkauslista</div><div class="tmpl-desc">Sarakkeet: osa, pituus, leveys, paksuus, materiaali, kpl-määrä. Automaattinen summarivi. Sopii kaikkiin projekteihin.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">A2</div><div class="tmpl-body"><div class="tmpl-name">Levyleikkauslista</div><div class="tmpl-desc">Levykoko, suunta, osat. Layoutpiirros hukkaselvitykseen. Optimoi ostettavien levyjen määrän.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">A3</div><div class="tmpl-body"><div class="tmpl-name">Massiivipuuleikkauslista</div><div class="tmpl-desc">Pituussuunnan leikkaukset selkeällä merkinnällä. Puulajin kosteus ja mahdollinen painuminen huomioitu.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">A4</div><div class="tmpl-body"><div class="tmpl-name">Nopea 1-sivun lista</div><div class="tmpl-desc">Pieniin töihin: 10 rivin lista ilman laskentaa. Täytä kynällä ennen sahaamista.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">A5</div><div class="tmpl-body"><div class="tmpl-name">Jiginosien lista</div><div class="tmpl-desc">Erikoislista jiigien rakentamiseen: T-ura, ohjainpuu, alumiiniprofiili, kiinnikkeet. Nopea materiaaliosto.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">A6</div><div class="tmpl-body"><div class="tmpl-name">Puuvarasto-inventaario</div><div class="tmpl-desc">Luettelo verstaan puuvarastosta: laji, pituus, leveys, paksuus, kpl. Vältä turhia ostoreissuja.</div></div></div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Verstas hallinnassa · 30 pohjaa</span><span class="page-num">2</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">B</div>
+      <div><div class="cat-name">Projektisuunnittelu</div><div class="cat-desc">Pohjat B1–B7 · Projektien hallinta alusta loppuun</div></div>
+    </div>
+    <div class="tmpl-grid">
+      <div class="tmpl-item"><div class="tmpl-code">B1</div><div class="tmpl-body"><div class="tmpl-name">Projektiyleiskatsaus</div><div class="tmpl-desc">Projektin nimi, tavoite, deadline, budjetti, vastaava. Yksi sivu kaikelle tärkeälle.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">B2</div><div class="tmpl-body"><div class="tmpl-name">Vaihetyönkulku</div><div class="tmpl-desc">Tehtävälista vaiheittain: valmistelu, leikkaus, kokoonpano, viimeistely. Ruksaa tehdyt.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">B3</div><div class="tmpl-body"><div class="tmpl-name">Ostoslista</div><div class="tmpl-desc">Materiaali, määrä, toimittaja, hinta, ostettu-status. Älä unohda mitään rautakaupasta.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">B4</div><div class="tmpl-body"><div class="tmpl-name">Kustannuslaskuri</div><div class="tmpl-desc">Materiaali + tarvikkeet + pintakäsittely = kokonaiskustannus. Vertaa budjettiin ennen aloitusta.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">B5</div><div class="tmpl-body"><div class="tmpl-name">Aikataulu</div><div class="tmpl-desc">Viikkotasoinen gantt-pohja 8 viikolle. Merkitse työvaiheet ja riippuvuudet.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">B6</div><div class="tmpl-body"><div class="tmpl-name">Projektikirja</div><div class="tmpl-desc">Päiväkirjamuotoinen lokikirja projektin etenemisestä. Muistiinpanot, ongelmat ja ratkaisut.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">B7</div><div class="tmpl-body"><div class="tmpl-name">Moniprojektisuunnitelma</div><div class="tmpl-desc">Kalenteri usealle projektille yhtä aikaa. Estä päällekkäisyydet ja priorisoi tehtävät.</div></div></div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Verstas hallinnassa · 30 pohjaa</span><span class="page-num">3</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">C</div>
+      <div><div class="cat-name">Jiigit ja työkalut</div><div class="cat-desc">Pohjat C1–C3 · Jiigien ja koneiden hallinta</div></div>
+    </div>
+    <div class="tmpl-grid">
+      <div class="tmpl-item"><div class="tmpl-code">C1</div><div class="tmpl-body"><div class="tmpl-name">Jigikortti</div><div class="tmpl-desc">Jiigin nimi, käyttö, asetukset, tehdyt työtunnit, huomiot. Yksi kortti per jiigi. Pysyt kärryillä mitä jiigiä käytät mihinkin.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">C2</div><div class="tmpl-body"><div class="tmpl-name">Työkalu-inventaario</div><div class="tmpl-desc">Lista kaikista koneista ja käsityökaluista: nimi, merkki, hankintavuosi, kunto. Tiedät mitä sinulla on.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">C3</div><div class="tmpl-body"><div class="tmpl-name">Huoltosuunnitelma</div><div class="tmpl-desc">Terien vaihto, voitelu, kalibrointi — milloin tehty, milloin seuraavan kerran. Estää yllättävät katkokset.</div></div></div>
+    </div>
+    <div class="cat-heading" style="margin-top:16pt">
+      <div class="cat-letter">D</div>
+      <div><div class="cat-name">Turvallisuus</div><div class="cat-desc">Pohjat D1–D5 · Verstaan turvallisuusasiakirjat</div></div>
+    </div>
+    <div class="tmpl-grid">
+      <div class="tmpl-item"><div class="tmpl-code">D1</div><div class="tmpl-body"><div class="tmpl-name">Ennen töitä -tarkistuslista</div><div class="tmpl-desc">Suojavarusteet, terät, puristukset, pölypoisto — ruksaa ennen jokaista työjaksoa.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">D2</div><div class="tmpl-body"><div class="tmpl-name">Töiden jälkeen -tarkistuslista</div><div class="tmpl-desc">Laitteen sammutus, pölyni imurointi, terät suojaan, pistoke irti — tapa joka estää tapaturmat.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">D3</div><div class="tmpl-body"><div class="tmpl-name">Tapaturmapäiväkirja</div><div class="tmpl-desc">Päivämäärä, tapahtuma, syy, toimenpiteet. Kerää oppia jotta historia ei toistu.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">D4</div><div class="tmpl-body"><div class="tmpl-name">Vierailijaohje</div><div class="tmpl-desc">Lyhyt turvallisuusohje vieraille: mitä saa koskea, mitä ei, suojavarusteet. Laminoi ja kiinnitä seinälle.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">D5</div><div class="tmpl-body"><div class="tmpl-name">Hätäkortti</div><div class="tmpl-desc">Hätänumerot, ensiapuohjeet, lähimmän sairaalan osoite. A5-kortti seinälle.</div></div></div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Verstas hallinnassa · 30 pohjaa</span><span class="page-num">4</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">E</div>
+      <div><div class="cat-name">Luonnoskirja</div><div class="cat-desc">Pohjat E1–E5 · Tulostettavat piirustuspohjat</div></div>
+    </div>
+    <div class="tmpl-grid">
+      <div class="tmpl-item"><div class="tmpl-code">E1</div><div class="tmpl-body"><div class="tmpl-name">Millimetripapaeri</div><div class="tmpl-desc">Klassinen 1 mm + 5 mm + 10 mm ruudukko A4-koossa. Luonnostele mitat suoraan paperille.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">E2</div><div class="tmpl-body"><div class="tmpl-name">Kolmiokulmapiirros</div><div class="tmpl-desc">Isometrinen ruudukko kolmiokulmaiselle perspektiiville. Kolmiulotteisten kappaleiden luonnostelu.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">E3</div><div class="tmpl-body"><div class="tmpl-name">Isometrinen piirros</div><div class="tmpl-desc">60° isometriset ruudukot. Nopein tapa piirtää huonekalun kolmiulotteinen näkymä.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">E4</div><div class="tmpl-body"><div class="tmpl-name">Nimiölevy</div><div class="tmpl-desc">Teknisen piirustuksen nimiölevy: projektin nimi, päivämäärä, mittakaava, versio, tekijä. Liitä jokaiseen piirustukseen.</div></div></div>
+      <div class="tmpl-item"><div class="tmpl-code">E5</div><div class="tmpl-body"><div class="tmpl-name">Viivapaperi</div><div class="tmpl-desc">Yksinkertainen viivattu A4 muistiinpanoihin, mittalistoihin tai käsin kirjoitettuihin laskelmiin.</div></div></div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Verstas hallinnassa · tulostettavat pohjat</span><span class="page-num">5</span></div>
+  <div class="page-content" style="padding: 10pt 14pt;">
+    <div class="print-page">
+      <div class="print-title">Projektin leikkauslista</div>
+      <div class="print-sub">Tulosta, täytä kynällä ennen töiden aloitusta</div>
+      <div class="print-fields">
+        <div class="pf-row"><div class="pf-col"><div class="pf-label">Projekti</div><div class="pf-line"></div></div><div class="pf-col"><div class="pf-label">Päivämäärä</div><div class="pf-line"></div></div><div class="pf-col"><div class="pf-label">Puulaji</div><div class="pf-line"></div></div></div>
+        <div style="margin-top:10pt"><table style="width:100%;border-collapse:collapse;font-size:9pt"><thead><tr style="background:#14181C;color:#FFC21A"><th style="padding:5pt 6pt;text-align:left;font-weight:700">Osa</th><th style="padding:5pt 6pt;text-align:center">Pituus (mm)</th><th style="padding:5pt 6pt;text-align:center">Leveys (mm)</th><th style="padding:5pt 6pt;text-align:center">Paksuus</th><th style="padding:5pt 6pt;text-align:center">Kpl</th><th style="padding:5pt 6pt;text-align:center">✓</th></tr></thead><tbody>
+          <tr><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td></tr>
+          <tr><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td></tr>
+          <tr><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td></tr>
+          <tr><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td></tr>
+          <tr><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td></tr>
+          <tr><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td><td style="border-bottom:1px solid #E1D9C8;padding:8pt 6pt;text-align:center">&nbsp;</td></tr>
+        </tbody></table></div>
+        <div class="pf-row" style="margin-top:10pt"><div class="pf-col"><div class="pf-label">Huomiot / Pintakäsittely</div><div class="pf-line"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Verstas hallinnassa · tulostettavat pohjat</span><span class="page-num">6</span></div>
+  <div class="page-content" style="padding: 10pt 14pt;">
+    <div class="print-page">
+      <div class="print-title">Ennen töitä -tarkistuslista</div>
+      <div class="print-sub">Ruksaa jokainen kohta ennen koneen käynnistämistä</div>
+      <div class="print-fields" style="margin-top:14pt">
+        <div style="display:flex;flex-direction:column;gap:9pt;text-align:left">
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Suojalasit päässä</div></div>
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Kuulonsuojaimet mukana</div></div>
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Hengityssuojain (pölytyö)</div></div>
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Terä kiristetty ja suojakansi paikalla</div></div>
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Pölynimu kytketty ja toimii</div></div>
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Työtaso siivottu ylimääräisestä tavarasta</div></div>
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Leikkauslista täytetty ennen aloitusta</div></div>
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Puristimien riittävyys varmistettu</div></div>
+          <div style="display:flex;align-items:center;gap:10pt"><div style="width:16pt;height:16pt;border:2px solid #14181C;border-radius:2pt;flex-shrink:0"></div><div style="font-size:10pt">Ensiapulaukku saatavilla</div></div>
+        </div>
+        <div style="margin-top:14pt"><div class="pf-label">Projekti / Päivämäärä</div><div class="pf-line"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page page-last">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Verstas hallinnassa · 30 pohjaa</span><span class="page-num">7</span></div>
+  <div class="page-content closing">
+    <div class="closing-icon">📋</div>
+    <div class="closing-title">Verstas hallinnassa.</div>
+    <p class="closing-p">30 pohjaa — leikkauslistoista turvallisuusdokumentteihin, projektisuunnittelusta tulostettaviin piirustuspohjiin. Kaikki mitä tarvitset verstaan järjestelmälliseen pyörittämiseen.</p>
+    <p class="closing-p">Hyvä verstas ei ole vain hyvät koneet. Se on järjestys, suunnitelmallisuus ja turvallisuus.</p>
+    <div class="closing-brand">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+</body>
+</html>

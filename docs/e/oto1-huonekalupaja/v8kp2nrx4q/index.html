@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<title>Huonekalupaja — 30 Huonekalusuunnitelmaa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Montserrat', Arial, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+:root { --dark:#14181C; --gold:#FFC21A; --paper:#F4EFE4; --mid:#2A3240; --light-text:#C8D0DC; --blue:#5B9BFF; }
+.cover { page-break-after: always; background: var(--dark); width: 210mm; height: 297mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24mm 20mm; }
+.cover-eyebrow { font-size: 8pt; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 28pt; }
+.cover-box { border: 2px solid var(--gold); padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 30pt; font-weight: 900; color: var(--gold); letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; margin: 0 0 10pt; }
+.cover-sub { font-size: 13pt; color: var(--light-text); font-style: italic; margin: 0 0 18pt; }
+.cover-divider { width: 50pt; height: 2px; background: var(--gold); margin: 18pt auto; }
+.cover-stats { display: flex; justify-content: center; gap: 16pt; margin: 10pt 0 0; }
+.stat-box { background: var(--mid); border-radius: 6pt; padding: 10pt 14pt; text-align: center; min-width: 60pt; }
+.stat-num { font-size: 20pt; font-weight: 900; color: var(--gold); line-height: 1; }
+.stat-label { font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--light-text); margin-top: 4pt; }
+.page { page-break-after: always; width: 210mm; min-height: 297mm; display: flex; flex-direction: column; }
+.page-last { page-break-after: avoid; }
+.page-header { background: var(--dark); padding: 7pt 14pt; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.brand { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.doc-title { font-size: 7.5pt; color: var(--light-text); font-style: italic; }
+.page-num { font-size: 7.5pt; color: var(--light-text); font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7pt; color: #7A838A; padding: 5pt 14pt 8pt; border-top: 1px solid #DDD5C0; }
+.cat-heading { display: flex; align-items: center; gap: 10pt; margin: 0 0 14pt; padding-bottom: 8pt; border-bottom: 2px solid var(--gold); }
+.cat-letter { background: var(--gold); color: var(--dark); font-size: 18pt; font-weight: 900; width: 32pt; height: 32pt; display: flex; align-items: center; justify-content: center; border-radius: 4pt; flex-shrink: 0; }
+.cat-name { font-size: 14pt; font-weight: 900; color: var(--dark); }
+.cat-desc { font-size: 9pt; color: #4A5259; }
+.plans-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8pt; }
+.plan-item { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid var(--gold); border-radius: 0 6pt 6pt 0; padding: 10pt 12pt; display: flex; align-items: flex-start; gap: 10pt; }
+.plan-num { font-size: 9pt; font-weight: 900; color: var(--gold); min-width: 22pt; padding-top: 1pt; }
+.plan-body { flex: 1; }
+.plan-name { font-size: 11pt; font-weight: 700; color: var(--dark); margin: 0 0 3pt; }
+.plan-mat { font-size: 8.5pt; color: #5B6D7A; }
+.plan-mat strong { color: var(--blue); font-size: 7.5pt; letter-spacing: .06em; }
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-icon { font-size: 42pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: var(--dark); margin: 0 0 14pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 24pt; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-eyebrow">Jigimestari · OTO 1</div>
+  <div class="cover-box">
+    <div class="cover-title">Huonekalupaja</div>
+    <div class="cover-sub">30 Huonekalusuunnitelmaa</div>
+    <div class="cover-divider"></div>
+    <div class="cover-stats">
+      <div class="stat-box"><div class="stat-num">30</div><div class="stat-label">Suunnitelmaa</div></div>
+      <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Kategoriaa</div></div>
+      <div class="stat-box"><div class="stat-num">∞</div><div class="stat-label">Ideoita</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Huonekalupaja · 30 suunnitelmaa</span><span class="page-num">1</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">A</div>
+      <div><div class="cat-name">Hyllyköt ja säilytys</div><div class="cat-desc">Suunnitelmat 1–5 · Hyllyt ja säilytysratkaisut</div></div>
+    </div>
+    <ul class="plans-list">
+      <li class="plan-item"><div class="plan-num">01</div><div class="plan-body"><div class="plan-name">Seinähylly</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki tai tammi · Yksinkertainen seinähylly jokapäiväiseen käyttöön. Liitokset: taskureikä + liima. Muokkaa leveyden mukaan.</div></div></li>
+      <li class="plan-item"><div class="plan-num">02</div><div class="plan-body"><div class="plan-name">Kulmaehylly</div><div class="plan-mat"><strong>Materiaali:</strong> Vaneri + vaahtera · Hyödyntää nurkkaan jäävän tilan. Kolmiopinnat leikataan 45° pokosilla. Sopii myös lattialle.</div></div></li>
+      <li class="plan-item"><div class="plan-num">03</div><div class="plan-body"><div class="plan-name">Viisitasoinen hylly</div><div class="plan-mat"><strong>Materiaali:</strong> Kuusi · Viisi säädettävää tasoa. Sivut kootaan ura-pontti-liitoksilla. Nopea rakentaa, vakaa rakenne.</div></div></li>
+      <li class="plan-item"><div class="plan-num">04</div><div class="plan-body"><div class="plan-name">Kenkäpenkki</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi + mänty · Istuin + kenkäsäilytys alla. Istuin avautuu saranoilla. Sopii eteiseen.</div></div></li>
+      <li class="plan-item"><div class="plan-num">05</div><div class="plan-body"><div class="plan-name">Portaiden alainen varasto</div><div class="plan-mat"><strong>Materiaali:</strong> MDF + massiivipuu · Räätälöidään portaiden kulmaan. Liukuovilla tai vetolaatikoilla. Hyvä hyötykäyttö tyhjälle tilalle.</div></div></li>
+    </ul>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Huonekalupaja · 30 suunnitelmaa</span><span class="page-num">2</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">B</div>
+      <div><div class="cat-name">Pöydät</div><div class="cat-desc">Suunnitelmat 6–10 · Ruokapöydät, toimistopöydät ja muut</div></div>
+    </div>
+    <ul class="plans-list">
+      <li class="plan-item"><div class="plan-num">06</div><div class="plan-body"><div class="plan-name">Ruokapöytä 4–6 hengelle</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi · Klassiset tappiliitokset jalkoihin. Levyliimaus pöytälevyyn. Kestää vuosikymmeniä oikealla pintakäsittelyllä.</div></div></li>
+      <li class="plan-item"><div class="plan-num">07</div><div class="plan-body"><div class="plan-name">Sohvapöytä</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi + vaneri · Alempi taso vanerista, pinta tammesta. Hapeilla jalkoihin. Moderni ja tyylikäs.</div></div></li>
+      <li class="plan-item"><div class="plan-num">08</div><div class="plan-body"><div class="plan-name">Kirjoituspöytä laatikoilla</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki + vaneri · Kolme vetolaatikkoa oikealla. Pöytälevy tukevasta pyökistä. Liitokset: lohenpyrstö laatikoihin, tappi jalkoihin.</div></div></li>
+      <li class="plan-item"><div class="plan-num">09</div><div class="plan-body"><div class="plan-name">Seinään taittuva pöytä</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki · Saranoitu seinään, taittuva tuki alla. Sopii pieneen tilaan. Pöytä taittuu seinää vasten kun ei tarvita.</div></div></li>
+      <li class="plan-item"><div class="plan-num">10</div><div class="plan-body"><div class="plan-name">Teurastuspöytälevy keittiöön</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi päätypuu · Päätypuuliimauksella maksimaalinen kestävyys. Öljytään pellavaöljyllä. Ei liimaa tai lakkaa syömäpinnalle.</div></div></li>
+    </ul>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Huonekalupaja · 30 suunnitelmaa</span><span class="page-num">3</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">C</div>
+      <div><div class="cat-name">Tuolit ja penkit</div><div class="cat-desc">Suunnitelmat 11–15 · Istumiskalusteet</div></div>
+    </div>
+    <ul class="plans-list">
+      <li class="plan-item"><div class="plan-num">11</div><div class="plan-body"><div class="plan-name">Shaker-ruokatuoli</div><div class="plan-mat"><strong>Materiaali:</strong> Vaahtera · Shaker-tyyli: yksinkertainen, kestävä. Jalat ja selkänoja tappi-liitoksilla. Pintakäsittely: pellavaöljy tai vaha.</div></div></li>
+      <li class="plan-item"><div class="plan-num">12</div><div class="plan-body"><div class="plan-name">3-paikkainen puutarhapenkki</div><div class="plan-mat"><strong>Materiaali:</strong> Teakki tai lehtikuusi · Kestää ulkona ilman pintakäsittelyä. Slatted-rakenne valuu vesi pois. Ruuvirakenne mahdollistaa demontaasin talveksi.</div></div></li>
+      <li class="plan-item"><div class="plan-num">13</div><div class="plan-body"><div class="plan-name">Keinuva tuoli</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki · Keinukurvit laminoidusta tai höylätystä pyökistä. Istuin ja selkänoja slatted. Jalat sahataan oikeaan kulmaan tasaiselle lattialle.</div></div></li>
+      <li class="plan-item"><div class="plan-num">14</div><div class="plan-body"><div class="plan-name">Taitettava jakkara</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi · Neljä jalkaa, saranarakenne. Taittuu litteäksi varastointiin. Kantaa 150 kg.</div></div></li>
+      <li class="plan-item"><div class="plan-num">15</div><div class="plan-body"><div class="plan-name">Säilytyspenkki</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi + mänty · Istuin avautuu ylös, sisällä säilytystila. Sopii makuuhuoneeseen tai eteiseen. Liitokset: lohenpyrstö kulmiin.</div></div></li>
+    </ul>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Huonekalupaja · 30 suunnitelmaa</span><span class="page-num">4</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">D</div>
+      <div><div class="cat-name">Kaapit ja lipastot</div><div class="cat-desc">Suunnitelmat 16–20 · Säilytyskalusteet</div></div>
+    </div>
+    <ul class="plans-list">
+      <li class="plan-item"><div class="plan-num">16</div><div class="plan-body"><div class="plan-name">5-vetolaatikkolipasto</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki + tammi · Viisi tasalaatuista vetolaatikkoa. Lohenpyrstöliitokset laatikoihin. Liukuoppaat tai puuliukusäteet. Jalat pyökistä.</div></div></li>
+      <li class="plan-item"><div class="plan-num">17</div><div class="plan-body"><div class="plan-name">Yöpöytä</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki + vaneri · Yksi avohylly ja yksi vetolaatikko. Kompakti rakenne sopii ahtaisiin makuuhuoneisiin. Nopea valmistaa.</div></div></li>
+      <li class="plan-item"><div class="plan-num">18</div><div class="plan-body"><div class="plan-name">TV-taso ja sivupöytä</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi tai saarni · Matala rakenne, auki tai ovilla. Johtoaukot taakse. Jalat metalliputkesta tai puusta.</div></div></li>
+      <li class="plan-item"><div class="plan-num">19</div><div class="plan-body"><div class="plan-name">Kylpyhuonekaappi</div><div class="plan-mat"><strong>Materiaali:</strong> Vaneri · Vedenkestävä viimeistely välttämätön. Peiliovet tai avohylly. Liitokset: taskureikä + vedenkestävä liima.</div></div></li>
+      <li class="plan-item"><div class="plan-num">20</div><div class="plan-body"><div class="plan-name">Vapaaseisoiva vaatekaappi</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki + mänty · Kaksi ovea, sisällä tankotanko + hylly. Lohenpyrstöliitokset nurkkiin. Jalusta estää kosteuden nousun.</div></div></li>
+    </ul>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Huonekalupaja · 30 suunnitelmaa</span><span class="page-num">5</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">E</div>
+      <div><div class="cat-name">Lasten huonekalut</div><div class="cat-desc">Suunnitelmat 21–25 · Lapsille sopivat kalusteet</div></div>
+    </div>
+    <ul class="plans-list">
+      <li class="plan-item"><div class="plan-num">21</div><div class="plan-body"><div class="plan-name">Pidentyvä lasten sänky</div><div class="plan-mat"><strong>Materiaali:</strong> Mänty · Kasvaa lapsen mukaan. Lisäpalat pidentävät sänkyä. Liitokset ruuveilla, helppo purkaa ja pidentää.</div></div></li>
+      <li class="plan-item"><div class="plan-num">22</div><div class="plan-body"><div class="plan-name">Leikkikeittiö</div><div class="plan-mat"><strong>Materiaali:</strong> Mänty + MDF · Hella, pesuallas ja uuni. MDF leikataan tarkoille muodoille. Maalataan myrkyttömällä maalilla.</div></div></li>
+      <li class="plan-item"><div class="plan-num">23</div><div class="plan-body"><div class="plan-name">Lasten kirjoituspöytä ja hylly</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki + MDF · Säädettävä korkeus kasvaa lapsen mukana. Integroitu hylly kirjoille. Pyöristetyt kulmat turvallisuuden vuoksi.</div></div></li>
+      <li class="plan-item"><div class="plan-num">24</div><div class="plan-body"><div class="plan-name">Sisäkeinu</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi · Roikkuu kattoon tai A-kehikkoon. Istuin tammesta, köydet hampusta. Sopii myös aikuisille (max. 100 kg).</div></div></li>
+      <li class="plan-item"><div class="plan-num">25</div><div class="plan-body"><div class="plan-name">Kaksipuolinen liitutaulu</div><div class="plan-mat"><strong>Materiaali:</strong> Pyökki + MDF · Kääntyvä kehys pyökkiakselilla. Molemmilla puolilla liitumaali. Rullat alla helpottavat siirtoa.</div></div></li>
+    </ul>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Huonekalupaja · 30 suunnitelmaa</span><span class="page-num">6</span></div>
+  <div class="page-content">
+    <div class="cat-heading">
+      <div class="cat-letter">F</div>
+      <div><div class="cat-name">Lisävarusteet ja pienkalusteet</div><div class="cat-desc">Suunnitelmat 26–30 · Käyttöesineet ja koristeet</div></div>
+    </div>
+    <ul class="plans-list">
+      <li class="plan-item"><div class="plan-num">26</div><div class="plan-body"><div class="plan-name">Puukehyspeili</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi tai saksanpähkinä · Jiirikulmiin lohenpyrstöliitokset. Peililasi kiinnitetään takaa pidikkeillä. Vaikuttava lopputulos helpolla jiigillä.</div></div></li>
+      <li class="plan-item"><div class="plan-num">27</div><div class="plan-body"><div class="plan-name">Päätypuuleikkuulauta</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi · Päätypuuliimauksella erittäin kestävä. Pysyvyys taperitangoilla. Öljytään pellavaöljyllä säännöllisesti.</div></div></li>
+      <li class="plan-item"><div class="plan-num">28</div><div class="plan-body"><div class="plan-name">Veitsiteline</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi + magneetit · Magneettijärjestelmä upotettuna takapuolelle. Puinen etupintar viimeistellään öljyllä. Siisti, toimiva ratkaisu keittiöön.</div></div></li>
+      <li class="plan-item"><div class="plan-num">29</div><div class="plan-body"><div class="plan-name">Eteisnaula</div><div class="plan-mat"><strong>Materiaali:</strong> Tammi · Naulakoukkuja 5–7 kpl. Laippa kiinnittyy seinään piilotetuilla ruuveilla. Naulakoukut Shaker-tyylisiä tapinauloja tai metallikoukkuja.</div></div></li>
+      <li class="plan-item"><div class="plan-num">30</div><div class="plan-body"><div class="plan-name">Istutuslaatikko</div><div class="plan-mat"><strong>Materiaali:</strong> Lehtikuusi tai teakki · Ulkokäyttöön sopiva puu. Ruuvirakenne. Pohjaan rei'itetty vanerikerros ja muovisuoja ennen multaa.</div></div></li>
+    </ul>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+<div class="page page-last">
+  <div class="page-header"><span class="brand">Jigimestari</span><span class="doc-title">Huonekalupaja · 30 suunnitelmaa</span><span class="page-num">7</span></div>
+  <div class="page-content closing">
+    <div class="closing-icon">🪑</div>
+    <div class="closing-title">Tehdään huonekaluja, jotka kestävät.</div>
+    <p class="closing-p">30 suunnitelmaa — hyllyistä pöytiin, tuoleista kaappeihin. Jokainen suunnitelma on optimoitu verstaskäyttöön yhdistettynä Jigimestarin jiigeihin.</p>
+    <p class="closing-p">Materiaali, liitokset, jiigit: kaikki ajateltu valmiiksi. Sinulle jää vain rakentaminen.</p>
+    <div class="closing-brand">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+  </div>
+  <div class="page-footer">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+</div>
+
+</body>
+</html>

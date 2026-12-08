@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<title>Puuseppien sanasto — 150 termiä FI/EN/DE</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+.cover { page-break-after: always; background: #14181C; width: 210mm; height: 297mm; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 30mm 25mm; }
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 32pt; font-weight: 900; color: #FFC21A; letter-spacing: .05em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 14pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+.page { page-break-after: always; width: 210mm; min-height: 297mm; padding: 0; display: flex; flex-direction: column; }
+.page-last { page-break-after: avoid; }
+.page-header { background: #14181C; color: #FFC21A; padding: 8pt 14pt; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 12pt 14pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+.intro-heading { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 14pt; }
+.intro-p { font-size: 10.5pt; line-height: 1.65; color: #4A5259; margin: 0 0 10pt; }
+.intro-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 16pt 0; }
+.intro-box-title { font-size: 9pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 6pt; font-family: 'Courier New', monospace; }
+.cols-row { display: flex; gap: 10pt; margin-top: 8pt; }
+.col-badge { flex: 1; background: #14181C; color: #FFC21A; border-radius: 6pt; padding: 8pt 10pt; text-align: center; font-size: 9pt; font-weight: 700; letter-spacing: .08em; }
+.dict-table { width: 100%; border-collapse: collapse; }
+.dict-table thead tr { background: #1B2126; }
+.dict-table thead th { color: #FFC21A; font-size: 8pt; letter-spacing: .12em; text-transform: uppercase; padding: 7pt 8pt; text-align: left; font-family: 'Courier New', monospace; border-bottom: 2px solid #FFC21A; }
+.dict-table thead th:first-child { width: 7%; text-align: center; }
+.dict-table thead th:nth-child(2) { width: 31%; }
+.dict-table thead th:nth-child(3) { width: 31%; }
+.dict-table thead th:last-child { width: 31%; }
+.dict-table tbody tr:nth-child(odd) { background: #F4EFE4; }
+.dict-table tbody tr:nth-child(even) { background: #fff; }
+.dict-table tbody td { padding: 9pt 8pt; border-bottom: 1px solid #E1D9C8; vertical-align: top; line-height: 1.35; }
+.dict-table tbody td:first-child { font-size: 8pt; color: #5B9BFF; font-family: 'Courier New', monospace; text-align: center; font-weight: 700; padding-top: 11pt; }
+.dict-table tbody td:nth-child(2) { font-weight: 700; font-size: 10.5pt; color: #16191C; }
+.dict-table tbody td:nth-child(3) { font-size: 10pt; color: #4A5259; }
+.dict-table tbody td:last-child { font-size: 10pt; color: #4A5259; font-style: italic; }
+.section-label { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #5B9BFF; font-family: 'Courier New', monospace; font-weight: 700; margin: 0 0 8pt; border-bottom: 1px solid #E1D9C8; padding-bottom: 4pt; }
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-brand">Jigimestari · Viiteopas</div>
+  <div class="cover-border">
+    <div class="cover-title">Puuseppien<br>Sanasto</div>
+    <div class="cover-sub">150 termiä FI / EN / DE</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Puusepän ja puutyön termit suomeksi, englanniksi ja saksaksi.<br>Englantilaisten foorumeiden ja saksalaisten verkkokauppojen tueksi.</div>
+  </div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">1</span></div>
+  <div class="page-content">
+    <div class="intro-heading">Kuinka käyttää tätä sanastoa</div>
+    <p class="intro-p">Tämä sanasto sisältää 150 puutyön ja puusepänalan termiä. Jokainen termi on esitetty kolmella kielellä: suomi, englanti ja saksa.</p>
+    <p class="intro-p">Törmäsit englanninkieliseen termiin ulkomaiselta foorumilta tai saksankieliseen ilmaisuun työkaluverstaan verkkokaupassa? Etsi suomenkielinen termi, katso toiseen tai kolmanteen sarakkeeseen — ja tiedät mitä etsiä.</p>
+    <div class="intro-box">
+      <div class="intro-box-title">Sarakkeiden järjestys</div>
+      <div class="cols-row">
+        <div class="col-badge">SUOMI</div>
+        <div class="col-badge">ENGLISH</div>
+        <div class="col-badge">DEUTSCH</div>
+      </div>
+    </div>
+    <p class="intro-p">Termit on jaettu temaattisiin ryhmiin: <strong>työkalut</strong>, <strong>jiigit</strong>, <strong>liitokset</strong>, <strong>materiaalit</strong>, <strong>puuntyöstö</strong>, <strong>pintakäsittely</strong>, <strong>puun ominaisuudet</strong>, <strong>mittaus</strong>, <strong>turvallisuus</strong> ja <strong>piirustustermit</strong>.</p>
+    <p class="intro-p">Termien numerot (001–150) ovat juoksevia. Sivunumerot ovat jokaisen sivun oikeassa yläkulmassa.</p>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">2</span></div>
+  <div class="page-content">
+    <div class="section-label">Perustyökalut / Basic tools / Grundwerkzeuge</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>001</td><td>Käsisaha</td><td>Handsaw</td><td>Handsäge</td></tr>
+      <tr><td>002</td><td>Käsipyörösaha</td><td>Circular saw</td><td>Handkreissäge</td></tr>
+      <tr><td>003</td><td>Pöytäpyörösaha</td><td>Table saw</td><td>Tischkreissäge</td></tr>
+      <tr><td>004</td><td>Pistosaha</td><td>Jigsaw</td><td>Stichsäge</td></tr>
+      <tr><td>005</td><td>Jyrsin</td><td>Router</td><td>Oberfräse</td></tr>
+      <tr><td>006</td><td>Porakone</td><td>Drill</td><td>Bohrmaschine</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">3</span></div>
+  <div class="page-content">
+    <div class="section-label">Työkalut (jatkuu) / Tools continued / Werkzeuge (Fortsetzung)</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>007</td><td>Pylväsporakone</td><td>Drill press</td><td>Säulenbohrmaschine</td></tr>
+      <tr><td>008</td><td>Taltta</td><td>Chisel</td><td>Stemmeisen</td></tr>
+      <tr><td>009</td><td>Höylä</td><td>Hand plane</td><td>Hobel</td></tr>
+      <tr><td>010</td><td>Raspi</td><td>Rasp</td><td>Raspel</td></tr>
+      <tr><td>011</td><td>Puristin</td><td>Clamp</td><td>Zwinge</td></tr>
+      <tr><td>012</td><td>Jiirisaha</td><td>Miter saw</td><td>Gehrungssäge</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">4</span></div>
+  <div class="page-content">
+    <div class="section-label">Työkalut ja mittaus / Tools &amp; measuring / Werkzeuge und Messen</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>013</td><td>Vannesaha</td><td>Band saw</td><td>Bandsäge</td></tr>
+      <tr><td>014</td><td>Hiomakone</td><td>Sander</td><td>Schleifer</td></tr>
+      <tr><td>015</td><td>Työntömitta</td><td>Vernier caliper</td><td>Schieblehre</td></tr>
+      <tr><td>016</td><td>Yhdistelmämitta</td><td>Combination square</td><td>Winkellineal</td></tr>
+      <tr><td>017</td><td>Taitemetrimitta</td><td>Folding rule</td><td>Gliedermaßstab</td></tr>
+      <tr><td>018</td><td>Kulmamittari</td><td>Bevel gauge</td><td>Winkelmesser</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">5</span></div>
+  <div class="page-content">
+    <div class="section-label">Jiigit ja kiinnikkeet / Jigs &amp; fixtures / Vorrichtungen</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>019</td><td>Ohjauslista</td><td>Guide rail</td><td>Führungsschiene</td></tr>
+      <tr><td>020</td><td>Poikkileikkauskelkka</td><td>Crosscut sled</td><td>Querschnittschlitten</td></tr>
+      <tr><td>021</td><td>Pituuspysäytin</td><td>Stop block</td><td>Längenanschlag</td></tr>
+      <tr><td>022</td><td>Porasjigi</td><td>Doweling jig</td><td>Dübellehre</td></tr>
+      <tr><td>023</td><td>Jyrsintäpöytä</td><td>Router table</td><td>Frästisch</td></tr>
+      <tr><td>024</td><td>Kiilakiinnike</td><td>Wedge clamp</td><td>Keilklemme</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">6</span></div>
+  <div class="page-content">
+    <div class="section-label">Jiigit (jatkuu) / Jigs continued / Vorrichtungen (Fortsetzung)</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>025</td><td>Rumpuhiomakone</td><td>Drum sander</td><td>Trommelsschleifer</td></tr>
+      <tr><td>026</td><td>Ympyräjigi</td><td>Circle jig</td><td>Kreisfräs-Vorrichtung</td></tr>
+      <tr><td>027</td><td>Sormilaatikkotyökalu</td><td>Box joint jig</td><td>Fingergelenk-Vorrichtung</td></tr>
+      <tr><td>028</td><td>Tasausjigi</td><td>Flattening jig</td><td>Planierfräs-Vorrichtung</td></tr>
+      <tr><td>029</td><td>Taskureikäjigi</td><td>Pocket hole jig</td><td>Taschenloch-Vorrichtung</td></tr>
+      <tr><td>030</td><td>Lohenpyrstöhappi</td><td>Dovetail template</td><td>Schwalbenschwanz-Schablone</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">7</span></div>
+  <div class="page-content">
+    <div class="section-label">Liitokset / Wood joints / Holzverbindungen</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>031</td><td>Tappiliitos</td><td>Dowel joint</td><td>Dübelverbindung</td></tr>
+      <tr><td>032</td><td>Sormilaatikkoliitos</td><td>Box joint</td><td>Fingerverbindung</td></tr>
+      <tr><td>033</td><td>Lohenpyrstöliitos</td><td>Dovetail joint</td><td>Schwalbenschwanzverbindung</td></tr>
+      <tr><td>034</td><td>Suoraliitos</td><td>Butt joint</td><td>Stumpfstoß</td></tr>
+      <tr><td>035</td><td>Taskureikäliitos</td><td>Pocket hole joint</td><td>Taschenlochverbindung</td></tr>
+      <tr><td>036</td><td>Lamelliliitos</td><td>Biscuit joint</td><td>Lamellenverbindung</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">8</span></div>
+  <div class="page-content">
+    <div class="section-label">Liitokset ja materiaalit / Joints &amp; materials / Verbindungen und Materialien</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>037</td><td>Ura ja höylä</td><td>Tongue and groove</td><td>Nut und Feder</td></tr>
+      <tr><td>038</td><td>Tappi ja tappiaukko</td><td>Tenon and mortise</td><td>Zapfen und Zapfenloch</td></tr>
+      <tr><td>039</td><td>Limiliitos</td><td>Lap joint</td><td>Überlappungsverbindung</td></tr>
+      <tr><td>040</td><td>Kulmaliitos</td><td>Corner joint</td><td>Eckverbindung</td></tr>
+      <tr><td>041</td><td>Vaneri</td><td>Plywood</td><td>Sperrholz</td></tr>
+      <tr><td>042</td><td>MDF-levy</td><td>MDF board</td><td>MDF-Platte</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">9</span></div>
+  <div class="page-content">
+    <div class="section-label">Materiaalit — puulajit / Wood species / Holzarten</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>043</td><td>Massiivipuu</td><td>Solid wood</td><td>Massivholz</td></tr>
+      <tr><td>044</td><td>Tammi</td><td>Oak</td><td>Eiche</td></tr>
+      <tr><td>045</td><td>Pyökki</td><td>Beech</td><td>Buche</td></tr>
+      <tr><td>046</td><td>Mänty</td><td>Pine</td><td>Kiefer</td></tr>
+      <tr><td>047</td><td>Kuusi</td><td>Spruce</td><td>Fichte</td></tr>
+      <tr><td>048</td><td>Saarni</td><td>Ash</td><td>Esche</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">10</span></div>
+  <div class="page-content">
+    <div class="section-label">Materiaalit ja kiinnikkeet / Materials &amp; fasteners / Materialien und Verbindungselemente</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>049</td><td>Kirsikkapuu</td><td>Cherry</td><td>Kirsche</td></tr>
+      <tr><td>050</td><td>Saksanpähkinä</td><td>Walnut</td><td>Walnuss</td></tr>
+      <tr><td>051</td><td>Naula</td><td>Nail</td><td>Nagel</td></tr>
+      <tr><td>052</td><td>Ruuvi</td><td>Screw</td><td>Schraube</td></tr>
+      <tr><td>053</td><td>Tappi</td><td>Dowel</td><td>Dübel</td></tr>
+      <tr><td>054</td><td>Helat</td><td>Hardware fittings</td><td>Beschläge</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">11</span></div>
+  <div class="page-content">
+    <div class="section-label">Mitat ja piirustukset / Dimensions &amp; drawings / Maße und Zeichnungen</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>055</td><td>Pituus</td><td>Length</td><td>Länge</td></tr>
+      <tr><td>056</td><td>Leveys</td><td>Width</td><td>Breite</td></tr>
+      <tr><td>057</td><td>Korkeus</td><td>Height</td><td>Höhe</td></tr>
+      <tr><td>058</td><td>Paksuus</td><td>Thickness</td><td>Stärke</td></tr>
+      <tr><td>059</td><td>Halkaisija</td><td>Diameter</td><td>Durchmesser</td></tr>
+      <tr><td>060</td><td>Toleranssi</td><td>Tolerance</td><td>Toleranz</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">12</span></div>
+  <div class="page-content">
+    <div class="section-label">Mitat ja leikkaukset / Dimensions &amp; cuts / Maße und Schnitte</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>061</td><td>Yhdensuuntaisuus</td><td>Parallelism</td><td>Parallelität</td></tr>
+      <tr><td>062</td><td>Poikkileikkaus</td><td>Crosscut</td><td>Querschnitt</td></tr>
+      <tr><td>063</td><td>Pituusleikkaus</td><td>Rip cut</td><td>Längsschnitt</td></tr>
+      <tr><td>064</td><td>Jiirisleikkaus</td><td>Miter cut</td><td>Gehrungsschnitt</td></tr>
+      <tr><td>065</td><td>Kartioleikkaus</td><td>Taper cut</td><td>Verjüngungsschnitt</td></tr>
+      <tr><td>066</td><td>Kaarileikkaus</td><td>Radius cut</td><td>Radiusschnitt</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">13</span></div>
+  <div class="page-content">
+    <div class="section-label">Puuntyöstö / Woodworking operations / Holzbearbeitungsvorgänge</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>067</td><td>Höylääminen</td><td>Planing</td><td>Hobeln</td></tr>
+      <tr><td>068</td><td>Jyrsiminen</td><td>Routing</td><td>Fräsen</td></tr>
+      <tr><td>069</td><td>Hiominen</td><td>Sanding</td><td>Schleifen</td></tr>
+      <tr><td>070</td><td>Poraaminen</td><td>Drilling</td><td>Bohren</td></tr>
+      <tr><td>071</td><td>Liimaaminen</td><td>Gluing</td><td>Leimen</td></tr>
+      <tr><td>072</td><td>Kiinnittäminen</td><td>Clamping</td><td>Einspannen</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">14</span></div>
+  <div class="page-content">
+    <div class="section-label">Pintakäsittely / Surface treatment / Oberflächenbehandlung</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>073</td><td>Lakkaaminen</td><td>Varnishing</td><td>Lackieren</td></tr>
+      <tr><td>074</td><td>Öljyäminen</td><td>Oiling</td><td>Einölen</td></tr>
+      <tr><td>075</td><td>Petsaus</td><td>Wood stain</td><td>Lasur</td></tr>
+      <tr><td>076</td><td>Pohjamaali</td><td>Primer</td><td>Grundierung</td></tr>
+      <tr><td>077</td><td>Hiomapaperi</td><td>Sandpaper</td><td>Schleifpapier</td></tr>
+      <tr><td>078</td><td>Karheusaste</td><td>Grit</td><td>Körnung</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">15</span></div>
+  <div class="page-content">
+    <div class="section-label">Pintakäsittely (jatkuu) / Surface treatment continued / Oberflächenbehandlung (Fortsetzung)</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>079</td><td>Välihionta</td><td>Intermediate sanding</td><td>Zwischenschliff</td></tr>
+      <tr><td>080</td><td>Vaha</td><td>Wax</td><td>Wachs</td></tr>
+      <tr><td>081</td><td>Kovavahajöljy</td><td>Hard oil</td><td>Hartwachs-Öl</td></tr>
+      <tr><td>082</td><td>Kuplistunut lakka</td><td>Bubbled varnish</td><td>Aufgeblähter Lack</td></tr>
+      <tr><td>083</td><td>Haljennut lakka</td><td>Cracked varnish</td><td>Gerissener Lack</td></tr>
+      <tr><td>084</td><td>Huokoinen pinta</td><td>Porous surface</td><td>Poröse Oberfläche</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">16</span></div>
+  <div class="page-content">
+    <div class="section-label">Puun ominaisuudet / Wood properties / Holzeigenschaften</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>085</td><td>Kosteus</td><td>Moisture</td><td>Feuchtigkeit</td></tr>
+      <tr><td>086</td><td>Kutistuminen</td><td>Shrinkage</td><td>Schwindung</td></tr>
+      <tr><td>087</td><td>Turpoaminen</td><td>Swelling</td><td>Quellung</td></tr>
+      <tr><td>088</td><td>Kovuus</td><td>Hardness</td><td>Härte</td></tr>
+      <tr><td>089</td><td>Ilmakuivattu</td><td>Air-dried</td><td>Luftgetrocknet</td></tr>
+      <tr><td>090</td><td>Kamarioivattu</td><td>Kiln-dried</td><td>Kammergetrocknet</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">17</span></div>
+  <div class="page-content">
+    <div class="section-label">Puun viat ja levyn osat / Wood defects &amp; board parts / Holzfehler und Plattenteile</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>091</td><td>Oksa</td><td>Knot</td><td>Ast</td></tr>
+      <tr><td>092</td><td>Halkeama</td><td>Crack</td><td>Riss</td></tr>
+      <tr><td>093</td><td>Taipuma</td><td>Bow</td><td>Durchbiegung</td></tr>
+      <tr><td>094</td><td>Pintapuoli</td><td>Face</td><td>Sichtfläche</td></tr>
+      <tr><td>095</td><td>Alapuoli</td><td>Back</td><td>Rückseite</td></tr>
+      <tr><td>096</td><td>Puun syy</td><td>Wood grain</td><td>Faserrichtung</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">18</span></div>
+  <div class="page-content">
+    <div class="section-label">Levyn osat ja asemointi / Board parts &amp; positioning / Plattenteile und Positionierung</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>097</td><td>Reuna</td><td>Edge</td><td>Kante</td></tr>
+      <tr><td>098</td><td>Poikkisyy</td><td>End grain</td><td>Stirnholz</td></tr>
+      <tr><td>099</td><td>Ohjaintuki</td><td>Fence</td><td>Anschlag</td></tr>
+      <tr><td>100</td><td>Pysäytin</td><td>Stop</td><td>Stopper</td></tr>
+      <tr><td>101</td><td>Ohjausura</td><td>Guide groove / T-track</td><td>Führungsnut</td></tr>
+      <tr><td>102</td><td>Yhdensuuntainen ohjain</td><td>Parallel fence</td><td>Parallelanschlag</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">19</span></div>
+  <div class="page-content">
+    <div class="section-label">Kiristysvälineet / Clamps &amp; vises / Spannmittel</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>103</td><td>G-puristin</td><td>G-clamp</td><td>G-Zwinge</td></tr>
+      <tr><td>104</td><td>Pikakiinnike</td><td>Quick clamp</td><td>Schnellspanner</td></tr>
+      <tr><td>105</td><td>Kulmaristikko</td><td>Corner clamp</td><td>Eckzwinge</td></tr>
+      <tr><td>106</td><td>Nauharistikko</td><td>Band clamp</td><td>Bandklemme</td></tr>
+      <tr><td>107</td><td>Ruuvipuristin</td><td>Vise</td><td>Schraubstock</td></tr>
+      <tr><td>108</td><td>Ulostulotuki</td><td>Outfeed support</td><td>Auslaufunterstützung</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">20</span></div>
+  <div class="page-content">
+    <div class="section-label">Verstas / Workshop / Werkstatt</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>109</td><td>Työtaso</td><td>Workbench</td><td>Werkbank</td></tr>
+      <tr><td>110</td><td>Pölynpoisto</td><td>Dust extraction</td><td>Absaugung</td></tr>
+      <tr><td>111</td><td>Reikälevy</td><td>Wall mount / pegboard</td><td>Wandhalterung</td></tr>
+      <tr><td>112</td><td>Työkaluteline</td><td>Tool rack</td><td>Werkzeuggestell</td></tr>
+      <tr><td>113</td><td>Paineilmasyöttö</td><td>Air supply</td><td>Druckluftversorgung</td></tr>
+      <tr><td>114</td><td>Verstasvalaisin</td><td>Workshop light</td><td>Werkstattleuchte</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">21</span></div>
+  <div class="page-content">
+    <div class="section-label">Mittaus ja merkintä / Measuring &amp; marking / Messen und Anreißen</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>115</td><td>Viitelinja</td><td>Reference line</td><td>Bezugslinie</td></tr>
+      <tr><td>116</td><td>Kellomittari</td><td>Dial gauge</td><td>Messuhr</td></tr>
+      <tr><td>117</td><td>Tarkkuuskulmamitta</td><td>Precision square</td><td>Präzisionswinkel</td></tr>
+      <tr><td>118</td><td>Vesivaaka</td><td>Spirit level</td><td>Wasserwaage</td></tr>
+      <tr><td>119</td><td>Merkintäveitsi</td><td>Marking knife</td><td>Anreißmesser</td></tr>
+      <tr><td>120</td><td>Harppi</td><td>Compass</td><td>Zirkel</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">22</span></div>
+  <div class="page-content">
+    <div class="section-label">Turvallisuus / Safety / Sicherheit</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>121</td><td>Takaisinlyönti</td><td>Kickback</td><td>Rückschlag</td></tr>
+      <tr><td>122</td><td>Suojalasit</td><td>Safety glasses</td><td>Schutzbrille</td></tr>
+      <tr><td>123</td><td>Kuulonsuojain</td><td>Ear protection</td><td>Gehörschutz</td></tr>
+      <tr><td>124</td><td>Hengityssuojain</td><td>Respirator / dust mask</td><td>Atemschutzmaske</td></tr>
+      <tr><td>125</td><td>Suojakansi</td><td>Guard / blade cover</td><td>Schutzabdeckung</td></tr>
+      <tr><td>126</td><td>Irrota pistoke</td><td>Unplug / disconnect power</td><td>Stecker ziehen</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">23</span></div>
+  <div class="page-content">
+    <div class="section-label">Edistyneet elementit / Advanced features / Fortgeschrittene Elemente</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>127</td><td>Lohenpyrstöura</td><td>Dovetail slot</td><td>Schwalbenschwanznut</td></tr>
+      <tr><td>128</td><td>Upotus</td><td>Countersink</td><td>Einsenken</td></tr>
+      <tr><td>129</td><td>Viistaus</td><td>Chamfer</td><td>Fase</td></tr>
+      <tr><td>130</td><td>Pyöristys</td><td>Roundover</td><td>Verrundung</td></tr>
+      <tr><td>131</td><td>Ura</td><td>Groove</td><td>Nut</td></tr>
+      <tr><td>132</td><td>Falsi</td><td>Rabbet</td><td>Falz</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">24</span></div>
+  <div class="page-content">
+    <div class="section-label">Profiilit ja yksityiskohdat / Profiles &amp; details / Profile und Details</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>133</td><td>Profiili</td><td>Profile</td><td>Profil</td></tr>
+      <tr><td>134</td><td>Ulkonema</td><td>Overhang</td><td>Überstand</td></tr>
+      <tr><td>135</td><td>Rako</td><td>Gap</td><td>Spalt</td></tr>
+      <tr><td>136</td><td>Sauma</td><td>Seam</td><td>Fuge</td></tr>
+      <tr><td>137</td><td>Välys</td><td>Clearance</td><td>Spielraum</td></tr>
+      <tr><td>138</td><td>Kaareva leikkaus</td><td>Curved cut</td><td>Kurveneinschnitt</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">25</span></div>
+  <div class="page-content">
+    <div class="section-label">Piirustustermit / Drawing terms / Zeichnungsbegriffe</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>139</td><td>Leikkauslista</td><td>Cut list</td><td>Zuschnittliste</td></tr>
+      <tr><td>140</td><td>Mittapiirros</td><td>Dimensional drawing</td><td>Maßzeichnung</td></tr>
+      <tr><td>141</td><td>Tulostusmalli 1:1</td><td>Full-scale template</td><td>Maßstab 1:1</td></tr>
+      <tr><td>142</td><td>Yläpuolinen näkymä</td><td>Top view</td><td>Draufsicht</td></tr>
+      <tr><td>143</td><td>Sivunäkymä</td><td>Side view</td><td>Seitenansicht</td></tr>
+      <tr><td>144</td><td>Etunäkymä</td><td>Front view</td><td>Vorderansicht</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto · 150 termiä FI/EN/DE</span><span class="page-header-num">26</span></div>
+  <div class="page-content">
+    <div class="section-label">Kokoonpano ja lopetus / Assembly &amp; final / Montage und Abschluss</div>
+    <table class="dict-table"><thead><tr><th>#</th><th>Suomi</th><th>English</th><th>Deutsch</th></tr></thead><tbody>
+      <tr><td>145</td><td>Esikokoonpano</td><td>Pre-assembly</td><td>Vormontage</td></tr>
+      <tr><td>146</td><td>Kohdistaa</td><td>To align</td><td>Ausrichten</td></tr>
+      <tr><td>147</td><td>Kiristää</td><td>To tighten</td><td>Festziehen</td></tr>
+      <tr><td>148</td><td>Kehärakenne</td><td>Frame construction</td><td>Rahmenbau</td></tr>
+      <tr><td>149</td><td>Vedenkestävä liima</td><td>Waterproof glue</td><td>Wasserdichter Leim</td></tr>
+      <tr><td>150</td><td>Läpinäkyvä sabluuna</td><td>Clear template</td><td>Transparente Schablone</td></tr>
+    </tbody></table>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+<div class="page page-last">
+  <div class="page-header"><span class="page-header-title">Puuseppien sanasto</span><span class="page-header-num">27</span></div>
+  <div class="page-content closing">
+    <div class="closing-check">✓</div>
+    <div class="closing-title">Nyt tiedät, mitä termit tarkoittavat.</div>
+    <p class="closing-p">150 puutyötermiä suomeksi, englanniksi ja saksaksi. Tästä lähtien mikään englanninkielinen ohje tai saksalainen verkkokauppa ei pysäytä työtäsi.</p>
+    <p class="closing-p">Jigimestarin suunnitelmat käyttävät näitä termejä koko ajan — nyt tiedät tarkalleen, mistä puhutaan.</p>
+    <div class="closing-brand">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+  </div>
+  <div class="page-footer">Jigimestari · Puuseppien sanasto · 150 termiä FI/EN/DE</div>
+</div>
+
+</body>
+</html>

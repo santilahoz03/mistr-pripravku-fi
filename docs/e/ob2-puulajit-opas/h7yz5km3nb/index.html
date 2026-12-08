@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<title>Puulajiopas — Käytännön yleiskatsaus kotipajalle</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+
+.cover {
+  page-break-after: always;
+  background: #14181C;
+  width: 210mm;
+  height: 297mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30mm 25mm;
+}
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-title { font-size: 28pt; font-weight: 900; color: #FFC21A; letter-spacing: .05em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 13pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+
+.page {
+  page-break-after: always;
+  width: 210mm;
+  min-height: 297mm;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.page-last { page-break-after: avoid; }
+.page-header {
+  background: #14181C;
+  color: #FFC21A;
+  padding: 8pt 14pt;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+
+h1 { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 14pt; }
+h2 { font-size: 13pt; font-weight: 700; color: #14181C; margin: 14pt 0 8pt; border-left: 4px solid #FFC21A; padding-left: 8pt; }
+h3 { font-size: 11pt; font-weight: 700; color: #5B9BFF; margin: 10pt 0 5pt; }
+p { font-size: 10.5pt; line-height: 1.65; color: #333A42; margin: 0 0 8pt; }
+ul { margin: 0 0 10pt 0; padding-left: 18pt; }
+ul li { font-size: 10.5pt; line-height: 1.6; color: #333A42; margin-bottom: 4pt; }
+
+.info-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 12pt 0; }
+.info-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.info-box p { margin: 0; font-size: 10pt; }
+
+.tip-box { background: #EBF4FF; border: 1px solid #BDD8F5; border-left: 4px solid #5B9BFF; border-radius: 6pt; padding: 10pt 14pt; margin: 12pt 0; }
+.tip-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #5B9BFF; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+
+.wood-card { background: #fff; border: 1px solid #E1D9C8; border-radius: 8pt; padding: 12pt 14pt; margin: 10pt 0; }
+.wood-name { font-size: 13pt; font-weight: 900; color: #14181C; margin: 0 0 2pt; }
+.wood-latin { font-size: 9pt; color: #7A838A; font-style: italic; margin: 0 0 8pt; font-family: 'Courier New', monospace; }
+.wood-badges { display: flex; gap: 6pt; flex-wrap: wrap; margin-bottom: 8pt; }
+.badge { font-size: 8pt; font-weight: 700; padding: 3pt 7pt; border-radius: 4pt; letter-spacing: .06em; text-transform: uppercase; }
+.badge-hard { background: #14181C; color: #FFC21A; }
+.badge-soft { background: #E8EFF5; color: #4A5259; }
+.badge-medium { background: #FFF3CD; color: #8A6900; }
+.badge-price-low { background: #D4F7E0; color: #0A6B2E; }
+.badge-price-mid { background: #FFF3CD; color: #8A6900; }
+.badge-price-high { background: #FDECEA; color: #9B2020; }
+.wood-desc { font-size: 10pt; line-height: 1.6; color: #4A5259; margin: 0 0 8pt; }
+.wood-props { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 12pt; }
+.wood-prop { font-size: 9.5pt; color: #4A5259; }
+.wood-prop strong { color: #14181C; }
+
+.rating-row { display: flex; align-items: center; gap: 6pt; margin: 3pt 0; }
+.rating-label { font-size: 8.5pt; color: #7A838A; width: 80pt; flex-shrink: 0; }
+.rating-bar { flex: 1; height: 7pt; background: #E1D9C8; border-radius: 4pt; overflow: hidden; }
+.rating-fill { height: 100%; border-radius: 4pt; background: #FFC21A; }
+.rating-fill.blue { background: #5B9BFF; }
+.rating-fill.green { background: #4CAF7D; }
+.rating-fill.red { background: #E05252; }
+.rating-num { font-size: 8.5pt; color: #7A838A; width: 20pt; text-align: right; flex-shrink: 0; }
+
+.cmp-table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 9.5pt; }
+.cmp-table thead tr { background: #1B2126; }
+.cmp-table thead th { color: #FFC21A; padding: 7pt 8pt; text-align: left; font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; font-family: 'Courier New', monospace; border-bottom: 2px solid #FFC21A; }
+.cmp-table tbody tr:nth-child(odd) { background: #F4EFE4; }
+.cmp-table tbody tr:nth-child(even) { background: #fff; }
+.cmp-table tbody td { padding: 7pt 8pt; border-bottom: 1px solid #E1D9C8; vertical-align: middle; }
+.cmp-table tbody td:first-child { font-weight: 700; }
+
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+
+.section-label { font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #5B9BFF; font-family: 'Courier New', monospace; font-weight: 700; margin: 0 0 8pt; border-bottom: 1px solid #E1D9C8; padding-bottom: 4pt; }
+</style>
+</head>
+<body>
+
+<!-- KANSI -->
+<div class="cover">
+  <div class="cover-brand">Jigimestari · Viiteopas</div>
+  <div class="cover-border">
+    <div class="cover-title">Puulaji-<br>opas</div>
+    <div class="cover-sub">Käytännön yleiskatsaus kotipajalle</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Mitä puuta ostaa ja mihin? Kovuus, hinta, työstettävyys<br>ja yleisimmät käyttökohteet — kaikki yhdessä paikassa.</div>
+  </div>
+</div>
+
+<!-- SIVU 1: JOHDANTO -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas</span>
+    <span class="page-header-num">1</span>
+  </div>
+  <div class="page-content">
+    <h1>Miten lukea tämä opas</h1>
+    <p>Jokaisella puulla on erilaiset ominaisuudet — kovuus, syy, hinta, työstettävyys. Väärä valinta tarkoittaa: tylsät työkalut, halkeilевat reunat tai tuote, joka vääntyy vuodessa. Oikea valinta on puolet työstä.</p>
+    <p>Tämä opas on jaettu kahteen osaan:</p>
+    <ul>
+      <li><strong>Lehtipuut</strong> (kovat puut) — tammi, pyökki, saarni, saksanpähkinä, kirsikka, valkopyökki. Kestäviä, esteettisiä, kalliimpia.</li>
+      <li><strong>Havupuut</strong> (pehmeät puut) — mänty, kuusi, pihta, lehtikuusi. Halvempia, kevyempiä, nopeammin työstettäviä.</li>
+    </ul>
+    <p>Lopussa löydät vertailutaulukon ja neuvoja, mistä ostaa puuta Suomessa.</p>
+    <div class="info-box">
+      <div class="info-box-title">Miten kovuus mitataan?</div>
+      <p>Käytämme Jankan kovuusasteikkoa (Janka hardness test). Tulos on lbf-arvoissa (pound-force). Mitä korkeampi luku, sitä vaikeampaa on nakata naula puuhun tai naarmuttaa sitä. Kotipajalle käytännöllisesti tärkeä luokka: pehmeä / keskitaso / kova.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Puun kosteusasteikko</div>
+      <p><strong>Tuore:</strong> &gt;30 % kosteutta — ÄLÄ OSTA puusepäntyöhön, kutistuu ja halkeiluu.<br>
+      <strong>Ilmakuivattu:</strong> 15–20 % — sahan standardi; anna kypsyä lämpimässä tilassa.<br>
+      <strong>Kamarioivattu:</strong> 8–12 % — ihanteellinen huonekaluihin ja tarkempiin töihin.<br>
+      <strong>Polttopuu:</strong> &lt;20 % — ei käytetä pajaan.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+<!-- SIVU 2: TAMMI JA PYÖKKI -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas · Lehtipuut</span>
+    <span class="page-header-num">2</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Lehtipuut — kovat puut</div>
+    <div class="wood-card">
+      <div class="wood-name">Tammi (kesätammi / talvitammi)</div>
+      <div class="wood-latin">Quercus robur / Quercus petraea</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Kova</span>
+        <span class="badge badge-price-mid">Keskihinta</span>
+      </div>
+      <p class="wood-desc">Eniten käytetty kova puu. Selväpiirteinen kuvio, kestävä, kestää vettä ja hyönteisiä. Huonekalut, lattiat, raskaasti kuormitetuille jigeille.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:78%"></div></div><span class="rating-num">1290</span></div>
+      <div class="rating-row"><span class="rating-label">Työstett.</span><div class="rating-bar"><div class="rating-fill blue" style="width:60%"></div></div><span class="rating-num">★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Kestävyys</span><div class="rating-bar"><div class="rating-fill green" style="width:90%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 700 kg/m³</div>
+        <div class="wood-prop"><strong>Kosteus:</strong> kamarioivattu</div>
+        <div class="wood-prop"><strong>Pinta:</strong> öljy, lakka, vaha</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €500–900</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-box-title">Käytännön vinkki</div>
+      <p>Tammi reagoi veden ja raudan kanssa tummuen — älä käytä suojaamattomia teräsruuveja, muuten saat mustia täpliä. Suosi ruostumattomia tai galvanoituja kiinnikkeitä.</p>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Pyökki</div>
+      <div class="wood-latin">Fagus sylvatica</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Kova</span>
+        <span class="badge badge-price-low">Edullinen</span>
+      </div>
+      <p class="wood-desc">Saatavuudeltaan paras kova puu. Tasainen syy, hyvä työstettävyys, ottaa lakat ja petsit hyvin. Huonekalut, jiigit, lelut.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:72%"></div></div><span class="rating-num">1300</span></div>
+      <div class="rating-row"><span class="rating-label">Työstett.</span><div class="rating-bar"><div class="rating-fill blue" style="width:80%"></div></div><span class="rating-num">★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Kestävyys</span><div class="rating-bar"><div class="rating-fill green" style="width:50%"></div></div><span class="rating-num">★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 720 kg/m³</div>
+        <div class="wood-prop"><strong>Kosteus:</strong> kamarioivattu</div>
+        <div class="wood-prop"><strong>Pinta:</strong> lakka, öljy, petsi</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €300–600</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+<!-- SIVU 3: SAARNI, SAKSANPÄHKINÄ -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas · Lehtipuut</span>
+    <span class="page-header-num">3</span>
+  </div>
+  <div class="page-content">
+    <div class="wood-card">
+      <div class="wood-name">Saarni</div>
+      <div class="wood-latin">Fraxinus excelsior</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Kova</span>
+        <span class="badge badge-price-mid">Keskihinta</span>
+      </div>
+      <p class="wood-desc">Joustava ja sitkeä. Tyypillinen vaaleahko väri selväpiirteisellä syyllä. Ihanteellinen työkaluihin, varsiin, urheiluvälineisiin, jiigeihin iskuja ja tärinää varten.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:80%"></div></div><span class="rating-num">1320</span></div>
+      <div class="rating-row"><span class="rating-label">Joustavuus</span><div class="rating-bar"><div class="rating-fill blue" style="width:95%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Kestävyys</span><div class="rating-bar"><div class="rating-fill green" style="width:60%"></div></div><span class="rating-num">★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 680 kg/m³</div>
+        <div class="wood-prop"><strong>Pinta:</strong> öljy, lakka</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €400–700</div>
+        <div class="wood-prop"><strong>Huom:</strong> herkkä kosteudelle</div>
+      </div>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Saksanpähkinä</div>
+      <div class="wood-latin">Juglans regia</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Kova</span>
+        <span class="badge badge-price-high">Kallis</span>
+      </div>
+      <p class="wood-desc">Tummianruskea puu elegantilla kuviolla. Ensiluokkaisten puuseppien symboli. Kauniit tulokset, mutta vaatii kärsivällisyyttä työstöä varten. Luksushuonekalut, koristeet.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:65%"></div></div><span class="rating-num">1010</span></div>
+      <div class="rating-row"><span class="rating-label">Työstett.</span><div class="rating-bar"><div class="rating-fill blue" style="width:70%"></div></div><span class="rating-num">★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Estetiikka</span><div class="rating-bar"><div class="rating-fill green" style="width:98%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 640 kg/m³</div>
+        <div class="wood-prop"><strong>Pinta:</strong> öljy, vahaaminen</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €1000–2500</div>
+        <div class="wood-prop"><strong>Vinkki:</strong> kaunis myös ilman pintaa</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <div class="tip-box-title">Mistä ostaa saksanpähkinää edullisemmin?</div>
+      <p>Etsi paikallisilta sahoilta tai ilmoituksista — maanviljelijät ja puutarhurit kaatavat joskus pähkinäpuita ja myyvät ne murto-osalla tukkuhinnoista. Vaatii aikaa, mutta säästät 60–70 %.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+<!-- SIVU 4: KIRSIKKA, VALKOPYÖKKI -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas · Lehtipuut</span>
+    <span class="page-header-num">4</span>
+  </div>
+  <div class="page-content">
+    <div class="wood-card">
+      <div class="wood-name">Kirsikkapuu</div>
+      <div class="wood-latin">Prunus avium</div>
+      <div class="wood-badges">
+        <span class="badge badge-medium">Kesikiova</span>
+        <span class="badge badge-price-mid">Keskihinta</span>
+      </div>
+      <p class="wood-desc">Punaruskeahko väri, joka syvenee ajan myötä. Miellyttävä työstettävyys, minimaalinen halkeilu. Suosittu keittiötarpeisiin, pieniin esineisiin, koristeosiin.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:58%"></div></div><span class="rating-num">950</span></div>
+      <div class="rating-row"><span class="rating-label">Työstett.</span><div class="rating-bar"><div class="rating-fill blue" style="width:85%"></div></div><span class="rating-num">★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Estetiikka</span><div class="rating-bar"><div class="rating-fill green" style="width:88%"></div></div><span class="rating-num">★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 580 kg/m³</div>
+        <div class="wood-prop"><strong>Pinta:</strong> öljy, vahaaminen</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €500–900</div>
+        <div class="wood-prop"><strong>Sopii:</strong> sorvaus</div>
+      </div>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Valkopyökki</div>
+      <div class="wood-latin">Carpinus betulus</div>
+      <div class="wood-badges">
+        <span class="badge badge-hard">Erittäin kova</span>
+        <span class="badge badge-price-low">Edullinen</span>
+      </div>
+      <p class="wood-desc">Kovin kotimaisista puulajeista. Valkoinen tai harmahtava väri, poikkeuksellinen kulumiskestävyys. Jigeille ja ohjustoille, jotka kokevat eniten — kelkat, liukupinnat, ohjustolistat.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:95%"></div></div><span class="rating-num">1680</span></div>
+      <div class="rating-row"><span class="rating-label">Työstett.</span><div class="rating-bar"><div class="rating-fill blue" style="width:40%"></div></div><span class="rating-num">★★</span></div>
+      <div class="rating-row"><span class="rating-label">Kestävyys</span><div class="rating-bar"><div class="rating-fill green" style="width:92%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 790 kg/m³</div>
+        <div class="wood-prop"><strong>Pinta:</strong> öljy, maali</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €250–450</div>
+        <div class="wood-prop"><strong>Vinkki:</strong> tylsyttää työkalut nopeasti</div>
+      </div>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Valkopyökki jigeille</div>
+      <p>Jigimestarin suunnitelmissa valkopyökkiä suositellaan kelkkojen ja ohjauslistojen liukupinnoille. Se on edullista ja puuta voidellaan mehiläisvahalla — sitten ne liukuvat kuin jäällä.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+<!-- SIVU 5: HAVUPUUT -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas · Havupuut</span>
+    <span class="page-header-num">5</span>
+  </div>
+  <div class="page-content">
+    <div class="section-label">Havupuut — pehmeät puut</div>
+    <div class="wood-card">
+      <div class="wood-name">Mänty</div>
+      <div class="wood-latin">Pinus sylvestris</div>
+      <div class="wood-badges">
+        <span class="badge badge-soft">Pehmeä</span>
+        <span class="badge badge-price-low">Halpa</span>
+      </div>
+      <p class="wood-desc">Saatavuudeltaan paras sahatavaralaatu jokaisessa rautakaupassa. Vaaleankelteinen pihkakanavineen. Nopea työstettävyys, mutta naarmuuntuu helposti. Jiigit, muotit, testiosат.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:28%"></div></div><span class="rating-num">870</span></div>
+      <div class="rating-row"><span class="rating-label">Työstett.</span><div class="rating-bar"><div class="rating-fill blue" style="width:95%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Hinta</span><div class="rating-bar"><div class="rating-fill green" style="width:98%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 530 kg/m³</div>
+        <div class="wood-prop"><strong>Pinta:</strong> peittolakka, maali</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €100–250</div>
+        <div class="wood-prop"><strong>Huom:</strong> oksat, pihka</div>
+      </div>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Kuusi</div>
+      <div class="wood-latin">Picea abies</div>
+      <div class="wood-badges">
+        <span class="badge badge-soft">Pehmeä</span>
+        <span class="badge badge-price-low">Halpa</span>
+      </div>
+      <p class="wood-desc">Hieno valkoinen puu, suora syy, vähän pihkaa. Rakentamisen standardi. Pajaan: jiigien sisäosat, muotit, väliaikaiset osat. Ei ota lakkaa yhtä hyvin kuin lehtipuut.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:22%"></div></div><span class="rating-num">480</span></div>
+      <div class="rating-row"><span class="rating-label">Työstett.</span><div class="rating-bar"><div class="rating-fill blue" style="width:95%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="rating-row"><span class="rating-label">Hinta</span><div class="rating-bar"><div class="rating-fill green" style="width:98%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 470 kg/m³</div>
+        <div class="wood-prop"><strong>Pinta:</strong> maali, peittolakka</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €80–200</div>
+        <div class="wood-prop"><strong>Sopii:</strong> veistäminen, höyläys</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+<!-- SIVU 6: LEHTIKUUSI, VANERI, MDF -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas · Havupuut ja levymateriaalit</span>
+    <span class="page-header-num">6</span>
+  </div>
+  <div class="page-content">
+    <div class="wood-card">
+      <div class="wood-name">Lehtikuusi</div>
+      <div class="wood-latin">Larix decidua</div>
+      <div class="wood-badges">
+        <span class="badge badge-medium">Kesikiova</span>
+        <span class="badge badge-price-mid">Keskihinta</span>
+      </div>
+      <p class="wood-desc">Kosteudenkestävin havupuu. Punaoranssi väri, tiheä syy. Sopii myös jiigien ulko-osiin, terasseille, ikkunoihin. Kovempaa kuin mänty, mutta silti helposti työstettävää.</p>
+      <div class="rating-row"><span class="rating-label">Kovuus</span><div class="rating-bar"><div class="rating-fill" style="width:46%"></div></div><span class="rating-num">830</span></div>
+      <div class="rating-row"><span class="rating-label">Kosteus</span><div class="rating-bar"><div class="rating-fill green" style="width:88%"></div></div><span class="rating-num">★★★★★</span></div>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Tiheys:</strong> 580 kg/m³</div>
+        <div class="wood-prop"><strong>Hinta/m³:</strong> €200–450</div>
+      </div>
+    </div>
+    <div class="section-label" style="margin-top:14pt;">Levymateriaalit</div>
+    <div class="wood-card">
+      <div class="wood-name">Vaneri (Plywood)</div>
+      <div class="wood-badges">
+        <span class="badge badge-medium">Stabiili</span>
+        <span class="badge badge-price-low">Edullinen</span>
+      </div>
+      <p class="wood-desc">Ristiin liimatut viilulevyt. Mitoiltaan vakaa, ei halkeile, kestää kosteutta paremmin kuin massiivipuu. Perusmateriaali jigeille — kelkat, pöydät, mallineet.</p>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Paksuudet:</strong> 4, 6, 9, 12, 18, 24 mm</div>
+        <div class="wood-prop"><strong>Laatu:</strong> BB/BB pajaan</div>
+        <div class="wood-prop"><strong>Hinta/m²:</strong> €15–50 (12 mm)</div>
+        <div class="wood-prop"><strong>Liima:</strong> WBP = vesitiivis</div>
+      </div>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">MDF-levy</div>
+      <div class="wood-badges">
+        <span class="badge badge-medium">Homogeeninen</span>
+        <span class="badge badge-price-low">Edullinen</span>
+      </div>
+      <p class="wood-desc">Hienojakoinen kuitu puristettuna hartsilla. Ilman syytä — jyrsitään erinomaisesti yksityiskohtiin. Mutta raskas, herkkä kosteudelle. Mallineille ja lisäosille — ei kantaville jiigiosille.</p>
+      <div class="wood-props">
+        <div class="wood-prop"><strong>Paksuudet:</strong> 6, 9, 12, 16, 19 mm</div>
+        <div class="wood-prop"><strong>Hinta/m²:</strong> €10–30</div>
+        <div class="wood-prop"><strong>Huom:</strong> turpoaminen kosteudessa</div>
+        <div class="wood-prop"><strong>Jyrsin:</strong> terävät työkalut</div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+<!-- SIVU 7: VERTAILUTAULUKKO -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas · Vertailu</span>
+    <span class="page-header-num">7</span>
+  </div>
+  <div class="page-content">
+    <h1>Vertailutaulukko</h1>
+    <table class="cmp-table">
+      <thead>
+        <tr>
+          <th>Puu</th>
+          <th>Kovuus</th>
+          <th>Työstett.</th>
+          <th>Kosteus</th>
+          <th>Hinta</th>
+          <th>Parhaiten sopii</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Tammi</td><td>★★★★</td><td>★★★</td><td>★★★★</td><td>Keski</td><td>Huonekalut, lattiat</td></tr>
+        <tr><td>Pyökki</td><td>★★★★</td><td>★★★★</td><td>★★★</td><td>Alhainen</td><td>Jiigit, lelut</td></tr>
+        <tr><td>Saarni</td><td>★★★★</td><td>★★★★</td><td>★★★</td><td>Keski</td><td>Varret, joustavat osat</td></tr>
+        <tr><td>Saksanpähkinä</td><td>★★★</td><td>★★★★</td><td>★★★★</td><td>Korkea</td><td>Premium-huonekalut</td></tr>
+        <tr><td>Kirsikka</td><td>★★★</td><td>★★★★</td><td>★★★</td><td>Keski</td><td>Pienet esineet</td></tr>
+        <tr><td>Valkopyökki</td><td>★★★★★</td><td>★★</td><td>★★★★</td><td>Alhainen</td><td>Liukupinnat</td></tr>
+        <tr><td>Mänty</td><td>★★</td><td>★★★★★</td><td>★★</td><td>Alhaisin</td><td>Jiigit, muotit</td></tr>
+        <tr><td>Kuusi</td><td>★</td><td>★★★★★</td><td>★★</td><td>Alhaisin</td><td>Testiosat</td></tr>
+        <tr><td>Lehtikuusi</td><td>★★★</td><td>★★★★</td><td>★★★★★</td><td>Keski</td><td>Ulko-osat</td></tr>
+        <tr><td>Vaneri</td><td>★★★</td><td>★★★★★</td><td>★★★</td><td>Alhainen</td><td>Kelkat, mallineet</td></tr>
+        <tr><td>MDF</td><td>★★</td><td>★★★★★</td><td>★</td><td>Alhaisin</td><td>Jyrsityt mallineet</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+<!-- SIVU 8: MISTÄ OSTAA SUOMESSA -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas · Ostaminen</span>
+    <span class="page-header-num">8</span>
+  </div>
+  <div class="page-content">
+    <h1>Mistä ostaa puuta Suomessa</h1>
+    <h2>Yleisimmät vaihtoehdot</h2>
+    <div class="wood-card">
+      <div class="wood-name">Rautakaupat (K-Rauta, Bauhaus, S-Rauta)</div>
+      <p class="wood-desc" style="margin-bottom:0;">Mänty ja kuusi eri profiileissa, vaneri, MDF. Sopii aloittelijoille — puu on suoraa ja kuivaa. Kalliimpaa kuin saha, mutta kätevää. Lehtipuuvalikoima: minimaalinen.</p>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Erikoissahat ja puutavarakaupat</div>
+      <p class="wood-desc" style="margin-bottom:0;">Paras lehtipuuvalikoima. Paremmat hinnat, mahdollisuus tilata mittatuotteina. Etsi lähialueen 50 km säteeltä — Google "saha + [paikkakunta]". Moni sahatavaran myyjä myy myös verkossa.</p>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Verkkokaupat (Puuilo, Taloon.com, Stark)</div>
+      <p class="wood-desc" style="margin-bottom:0;">Kätevää, toimitus kotiin, taattu kosteus. Sopii pienempiin tilauksiin. Hinnat vertailukelpoiset sahojen kanssa tai hieman korkeammat.</p>
+    </div>
+    <div class="wood-card">
+      <div class="wood-name">Paikalliset ilmoitukset ja Tori.fi</div>
+      <p class="wood-desc" style="margin-bottom:0;">Yllättävän hyvä lähde — maanviljelijät, puutarhurit, naapurin perintö. Joskus todellisia löytöjä (saksanpähkinä, kirsikka, hedelmäpuu). Tärkeää: mittaa kosteus ennen ostoa.</p>
+    </div>
+    <div class="info-box" style="margin-top:14pt;">
+      <div class="info-box-title">Mitä pitää aina olla pajassa</div>
+      <p>• <strong>Puun kosteusmittari</strong> (~€20–50) — älä osta sokkona.<br>
+      • <strong>Perusvalikoima:</strong> 1–2 lautaa pyökkiä 40 mm, 2–3 lautaa mäntyä 20 mm, 1 vaneripaneli 12 mm BB/BB.<br>
+      • <strong>Sääntö:</strong> anna uuden puun akklimatoitua pajassa 2–4 viikkoa ennen töihin ryhtymistä.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+<!-- LOPETUSSIVU -->
+<div class="page page-last">
+  <div class="page-header">
+    <span class="page-header-title">Puulajiopas</span>
+    <span class="page-header-num">9</span>
+  </div>
+  <div class="page-content closing">
+    <div class="closing-check">✓</div>
+    <div class="closing-title">Nyt tiedät, mitä valita.</div>
+    <p class="closing-p">Oikea puu on jokaisen projektin perusta. Nyt sinulla on yleiskuva — kovuus, hinta, mistä ostaa ja mihin kukin puulaji sopii.</p>
+    <p class="closing-p">Jigimestarin jigisuunnitelmat kertovat aina, mitä puuta käyttää. Tämä opas auttaa sinua ymmärtämään, miksi.</p>
+    <div class="closing-brand">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+  </div>
+  <div class="page-footer">Jigimestari · Puulajiopas</div>
+</div>
+
+</body>
+</html>

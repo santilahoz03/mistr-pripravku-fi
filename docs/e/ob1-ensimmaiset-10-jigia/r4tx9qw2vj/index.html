@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<title>Ensimmäiset 10 jigiä aloittelijalle</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #F4EFE4; color: #16191C; font-size: 11pt; }
+
+.cover {
+  page-break-after: always;
+  background: #14181C;
+  width: 210mm; height: 297mm;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center; text-align: center;
+  padding: 30mm 25mm;
+}
+.cover-brand { font-size: 9pt; letter-spacing: .18em; text-transform: uppercase; color: #FFC21A; margin-bottom: 32pt; font-family: 'Courier New', monospace; }
+.cover-border { border: 2px solid #FFC21A; padding: 24pt 32pt; width: 100%; }
+.cover-num { font-size: 72pt; font-weight: 900; color: #FFC21A; line-height: 1; margin: 0 0 4pt; }
+.cover-title { font-size: 22pt; font-weight: 900; color: #fff; letter-spacing: .04em; text-transform: uppercase; line-height: 1.1; margin: 0 0 12pt; }
+.cover-sub { font-size: 12pt; color: #A8B2BA; font-style: italic; margin: 0 0 20pt; }
+.cover-divider { width: 60pt; height: 2px; background: #FFC21A; margin: 20pt auto; }
+.cover-desc { font-size: 10pt; color: #A8B2BA; line-height: 1.6; }
+
+.page { page-break-after: always; width: 210mm; min-height: 297mm; padding: 0; display: flex; flex-direction: column; }
+.page-last { page-break-after: avoid; }
+.page-header { background: #14181C; color: #FFC21A; padding: 8pt 14pt; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+.page-header-title { font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; font-family: 'Courier New', monospace; }
+.page-header-num { font-size: 8pt; font-family: 'Courier New', monospace; }
+.page-content { padding: 14pt 16pt; flex: 1; }
+.page-footer { text-align: center; font-size: 7.5pt; color: #7A838A; padding: 6pt 14pt 10pt; font-family: 'Courier New', monospace; border-top: 1px solid #E1D9C8; }
+
+h1 { font-size: 16pt; font-weight: 900; color: #14181C; margin: 0 0 14pt; }
+p { font-size: 10.5pt; line-height: 1.65; color: #333A42; margin: 0 0 8pt; }
+ul { margin: 0 0 10pt 0; padding-left: 18pt; }
+ul li { font-size: 10.5pt; line-height: 1.6; color: #333A42; margin-bottom: 4pt; }
+
+.jig-card { background: #fff; border: 1px solid #E1D9C8; border-radius: 8pt; padding: 12pt 14pt; margin: 8pt 0; display: flex; gap: 10pt; align-items: flex-start; }
+.jig-num { font-size: 26pt; font-weight: 900; color: #FFC21A; line-height: 1; min-width: 36pt; text-align: center; padding-top: 2pt; }
+.jig-body { flex: 1; }
+.jig-name { font-size: 13pt; font-weight: 700; color: #14181C; margin: 0 0 2pt; }
+.jig-en { font-size: 8.5pt; color: #7A838A; font-family: 'Courier New', monospace; margin: 0 0 6pt; }
+.jig-desc { font-size: 10pt; line-height: 1.6; color: #4A5259; margin: 0 0 5pt; }
+.jig-tags { display: flex; gap: 5pt; flex-wrap: wrap; }
+.tag { font-size: 7.5pt; padding: 2pt 6pt; border-radius: 3pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.tag-easy { background: #D4F7E0; color: #0A6B2E; }
+.tag-mid { background: #FFF3CD; color: #8A6900; }
+.tag-time { background: #E8EFF5; color: #2C4A66; }
+.tag-mat { background: #F0E8FF; color: #5B2D8A; }
+
+.info-box { background: #fff; border: 1px solid #E1D9C8; border-left: 4px solid #FFC21A; border-radius: 6pt; padding: 10pt 14pt; margin: 12pt 0; }
+.info-box-title { font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #FFC21A; margin: 0 0 5pt; font-family: 'Courier New', monospace; }
+.info-box p { margin: 0; font-size: 10pt; }
+
+.closing { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 50pt 30pt; flex: 1; }
+.closing-check { font-size: 48pt; margin-bottom: 16pt; }
+.closing-title { font-size: 20pt; font-weight: 900; color: #14181C; margin: 0 0 16pt; }
+.closing-p { font-size: 11pt; color: #4A5259; line-height: 1.65; max-width: 320pt; margin: 0 auto 10pt; }
+.closing-brand { margin-top: 28pt; font-size: 9pt; letter-spacing: .14em; text-transform: uppercase; color: #FFC21A; font-family: 'Courier New', monospace; }
+</style>
+</head>
+<body>
+
+<!-- KANSI -->
+<div class="cover">
+  <div class="cover-brand">Jigimestari · Aloittelijan opas</div>
+  <div class="cover-border">
+    <div class="cover-num">10</div>
+    <div class="cover-title">Jigiä<br>aloittelijalle</div>
+    <div class="cover-sub">Mitkä tehdä ensin — ja miksi</div>
+    <div class="cover-divider"></div>
+    <div class="cover-desc">Aloita jigeillä, jotka parantavat tarkkuutta heti.<br>Järjestyksessä helpoimmasta vaativimpaan.</div>
+  </div>
+</div>
+
+<!-- SIVU 1: JOHDANTO -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Top 10 jigiä aloittelijalle</span>
+    <span class="page-header-num">1</span>
+  </div>
+  <div class="page-content">
+    <h1>Miksi aloittaa jigeillä?</h1>
+    <p>Jokainen puuseppä tekee ensimmäiset kappaleet ilman jigejä — ja jokainen puuseppä katuu, että ei aloittanut niiden tekemistä aiemmin. Jigi on kerran tehtävä investointi 2–4 tuntia, joka säästää sen jälkeen aikaa ja lisää tarkkuutta jokaisessa seuraavassa projektissa.</p>
+    <p>Tämä lista on järjestetty helpoimmasta vaativimpaan. Jiigit 1–3 onnistuvat yhden iltapäivän aikana, 4–7 viikonlopussa, 8–10 ovat hieman monimutkaisempia, mutta silti aloittelijan tavoitettavissa.</p>
+    <div class="info-box">
+      <div class="info-box-title">Mitä tarvitset ennen aloittamista</div>
+      <p>Riittää: käsipyörösaha tai pöytäpyörösaha, porakone, ruuvimeisseli, mittanauha ja yhdistelmämitta. Ei eksoottisia työkaluja.</p>
+    </div>
+    <div class="info-box">
+      <div class="info-box-title">Miten lukea jigikortteja</div>
+      <p>Jokaisessa kortissa on: nimi, englanninkielinen vastine, kuvaus, vaikeus (<span style="background:#D4F7E0;padding:1pt 5pt;border-radius:3pt;font-size:9pt;font-weight:700;color:#0A6B2E;">HELPPO</span> / <span style="background:#FFF3CD;padding:1pt 5pt;border-radius:3pt;font-size:9pt;font-weight:700;color:#8A6900;">KESKITASO</span>), arvioitu aika ja materiaali.</p>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Top 10 jigiä aloittelijalle</div>
+</div>
+
+<!-- SIVU 2: #1–3 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Top 10 jigiä · Jiigit 1–3</span>
+    <span class="page-header-num">2</span>
+  </div>
+  <div class="page-content">
+    <div class="jig-card">
+      <div class="jig-num">1</div>
+      <div class="jig-body">
+        <div class="jig-name">Pyörösahan ohjauslista</div>
+        <div class="jig-en">Circular saw guide / track</div>
+        <p class="jig-desc">Suora vanerikaistale ruuvattuna alustaan. Ohjaa sahanterän tarkasti viivan myötäisesti. Loppu epätarkkojen "käsivaraisten" sahauksien. Perusjigi numero yksi.</p>
+        <div class="jig-tags">
+          <span class="tag tag-easy">Helppo</span>
+          <span class="tag tag-time">1–2 tuntia</span>
+          <span class="tag tag-mat">Vaneri 12 mm</span>
+        </div>
+      </div>
+    </div>
+    <div class="jig-card">
+      <div class="jig-num">2</div>
+      <div class="jig-body">
+        <div class="jig-name">Pituuspysäytin (stop block)</div>
+        <div class="jig-en">Stop block / length stop</div>
+        <p class="jig-desc">Puupala ruuvilla, joka kiinnitetään ohjauslistaan tai penkkiin. Pysäyttää jokaisen kappaleen samaan pituuteen ilman uudelleenmittausta. Säästää kymmeniä minuutteja jokaisessa projektissa.</p>
+        <div class="jig-tags">
+          <span class="tag tag-easy">Helppo</span>
+          <span class="tag tag-time">30 minuuttia</span>
+          <span class="tag tag-mat">Pyökki tai mänty</span>
+        </div>
+      </div>
+    </div>
+    <div class="jig-card">
+      <div class="jig-num">3</div>
+      <div class="jig-body">
+        <div class="jig-name">Porasjigi (tappilaatikko)</div>
+        <div class="jig-en">Doweling jig</div>
+        <p class="jig-desc">Lohko poratuilla rei'illä tappien tarkkaan sijoittamiseen. Ilman sitä et koskaan osu kahteen reikään tarkalleen vastakkain. Sen kanssa se kestää sekunteja.</p>
+        <div class="jig-tags">
+          <span class="tag tag-easy">Helppo</span>
+          <span class="tag tag-time">1–2 tuntia</span>
+          <span class="tag tag-mat">Pyökki tai valkopyökki</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Top 10 jigiä aloittelijalle</div>
+</div>
+
+<!-- SIVU 3: #4–6 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Top 10 jigiä · Jiigit 4–6</span>
+    <span class="page-header-num">3</span>
+  </div>
+  <div class="page-content">
+    <div class="jig-card">
+      <div class="jig-num">4</div>
+      <div class="jig-body">
+        <div class="jig-name">Kulmaristikko (corner clamp jig)</div>
+        <div class="jig-en">Corner clamping jig</div>
+        <p class="jig-desc">Pitää kaksi kappaletta 90° kulmassa ilman kolmatta kättä tai kiiloja. Keskeinen kehysten, laatikoiden ja huonekalujen liimauksessa. Yksinkertainen, nopea, tehokas.</p>
+        <div class="jig-tags">
+          <span class="tag tag-easy">Helppo</span>
+          <span class="tag tag-time">1 tunti</span>
+          <span class="tag tag-mat">Vaneri 15 mm</span>
+        </div>
+      </div>
+    </div>
+    <div class="jig-card">
+      <div class="jig-num">5</div>
+      <div class="jig-body">
+        <div class="jig-name">Poikkileikkauskelkka (crosscut sled)</div>
+        <div class="jig-en">Crosscut sled</div>
+        <p class="jig-desc">Pöytäsahan kelkka, joka ohjaa levyn kohtisuoraan sahanterää vasten. Tärkein jigi jokaiselle, jolla on pöytäsaha. Tarkkuus kymmenyksen millimetriin.</p>
+        <div class="jig-tags">
+          <span class="tag tag-mid">Keskitaso</span>
+          <span class="tag tag-time">3–5 tuntia</span>
+          <span class="tag tag-mat">Vaneri 12+18 mm</span>
+        </div>
+      </div>
+    </div>
+    <div class="jig-card">
+      <div class="jig-num">6</div>
+      <div class="jig-body">
+        <div class="jig-name">Taltalle ohjauslohko</div>
+        <div class="jig-en">Chisel guide block</div>
+        <p class="jig-desc">Puinen malli, joka pitää taltan kohtisuorassa pintaan tai asetetussa kulmassa. Täydellinen aloittelijoille — talta ei pääse "luistamaan".</p>
+        <div class="jig-tags">
+          <span class="tag tag-easy">Helppo</span>
+          <span class="tag tag-time">45 minuuttia</span>
+          <span class="tag tag-mat">Pyökki</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Top 10 jigiä aloittelijalle</div>
+</div>
+
+<!-- SIVU 4: #7–10 -->
+<div class="page">
+  <div class="page-header">
+    <span class="page-header-title">Top 10 jigiä · Jiigit 7–10</span>
+    <span class="page-header-num">4</span>
+  </div>
+  <div class="page-content">
+    <div class="jig-card">
+      <div class="jig-num">7</div>
+      <div class="jig-body">
+        <div class="jig-name">Kartioikkajigi (taper jig)</div>
+        <div class="jig-en">Taper jig</div>
+        <p class="jig-desc">Säädettävä jigi, joka ohjaa levyn kulmittain pöytäsahan läpi. Pöytäjalkoihin, telineisiin, kiiloihin. Ilman sitä täytyy jokainen kappale mitata ja kiinnittää uudelleen.</p>
+        <div class="jig-tags">
+          <span class="tag tag-mid">Keskitaso</span>
+          <span class="tag tag-time">2–3 tuntia</span>
+          <span class="tag tag-mat">Vaneri + ruuvi</span>
+        </div>
+      </div>
+    </div>
+    <div class="jig-card">
+      <div class="jig-num">8</div>
+      <div class="jig-body">
+        <div class="jig-name">Yksinkertainen jyrsintäpöytä</div>
+        <div class="jig-en">Basic router table</div>
+        <p class="jig-desc">MDF-levy reiällä jyrsimelle, kiinnitetty pöytään. Muuttaa käsijyrsimen pöytäjyrsimeksi — työ on turvallisempaa ja tarkempaa. Suuri harppaus pajan mahdollisuuksiin.</p>
+        <div class="jig-tags">
+          <span class="tag tag-mid">Keskitaso</span>
+          <span class="tag tag-time">4–6 tuntia</span>
+          <span class="tag tag-mat">MDF 19 mm + metalliohjaustuki</span>
+        </div>
+      </div>
+    </div>
+    <div class="jig-card">
+      <div class="jig-num">9</div>
+      <div class="jig-body">
+        <div class="jig-name">Ympyrä- ja kaarijigi</div>
+        <div class="jig-en">Circle jig / trammel</div>
+        <p class="jig-desc">Varsi pivotilla jyrsimelle tai pistosahalle. Jyrsii tai sahaa täydellisiä ympyröitä alkaen 10 cm. Yksinkertainen, mutta avaa paljon suunnittelumahdollisuuksia.</p>
+        <div class="jig-tags">
+          <span class="tag tag-easy">Helppo</span>
+          <span class="tag tag-time">1 tunti</span>
+          <span class="tag tag-mat">Vaneri 9 mm</span>
+        </div>
+      </div>
+    </div>
+    <div class="jig-card">
+      <div class="jig-num">10</div>
+      <div class="jig-body">
+        <div class="jig-name">Tasausjigi jyrsimelle (router sled)</div>
+        <div class="jig-en">Router sled (flattening sled)</div>
+        <p class="jig-desc">Kehys jyrsimellä, joka kulkee epätasaisen levyn yli ja tasoittaa sen millimetrin tarkkuudella. Ilman teollisuustasoitinta ainoa tapa tasoittaa suuria levyjä.</p>
+        <div class="jig-tags">
+          <span class="tag tag-mid">Keskitaso</span>
+          <span class="tag tag-time">4–8 tuntia</span>
+          <span class="tag tag-mat">Vaneri + alumiiniprofiili</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-footer">Jigimestari · Top 10 jigiä aloittelijalle</div>
+</div>
+
+<!-- SIVU 5: SUOSITELTU JÄRJESTYS -->
+<div class="page page-last">
+  <div class="page-header">
+    <span class="page-header-title">Top 10 jigiä · Suositeltu järjestys</span>
+    <span class="page-header-num">5</span>
+  </div>
+  <div class="page-content closing" style="padding: 20pt 20pt;">
+    <div class="closing-check">🛠</div>
+    <div class="closing-title">Mistä aloittaa?</div>
+    <p class="closing-p">Jos sinulla on vain pyörösaha: aloita <strong>#1 (ohjauslista)</strong> ja <strong>#2 (pituuspysäytin)</strong>. Yhden iltapäivän aikana saat tarkat pituussahaukset.</p>
+    <p class="closing-p">Jos sinulla on pöytäsaha: lisää <strong>#5 (poikkileikkauskelkka)</strong> ensimmäiseksi. Se on tärkein jigi kaikista.</p>
+    <p class="closing-p">Jos sinulla on jyrsin: <strong>#8 (jyrsintäpöytä)</strong> muutti pajaa monelle ihmiselle — "turhauttavasta lelusta" työkaluksi.</p>
+    <div class="info-box" style="text-align:left; margin: 16pt 0;">
+      <div class="info-box-title">Suunnitelmat Jigimestarissa</div>
+      <p>Kaikki 10 jigiä tästä listasta löytyvät 80 suunnitelman paketista tarkoilla mitoilla, leikkauslistoilla ja valokuvilla jokaisesta vaiheesta. Tulosta vain ja rakenna.</p>
+    </div>
+    <div class="closing-brand">Jigimestari · 80 Suunnitelmaa Verstasjiigeille</div>
+  </div>
+  <div class="page-footer">Jigimestari · Top 10 jigiä aloittelijalle</div>
+</div>
+
+</body>
+</html>
