@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pääsysi · Jigimestari — 80 Suunnitelmaa Verstasjiigeille</title>
+<style>
+:root {
+  --bg: #F4EFE4; --bg2: #1E2429; --a1: #FFC21A; --a1d: #E6A800;
+  --dark: #14181C; --title: #14181C; --body: #3A4148; --body2: #5B6D7A;
+  --card: #FFFFFF; --gold: #FFC21A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); color: var(--body); font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 80px; }
+
+.hero { text-align: center; margin-bottom: 40px; }
+.badge-top { display: inline-block; background: var(--gold); color: var(--dark); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 6px 16px; border-radius: 99px; margin-bottom: 20px; }
+.hero h1 { font-size: 26px; line-height: 1.25; color: var(--title); margin-bottom: 10px; font-weight: 700; }
+.hero p { font-size: 16px; color: var(--body2); line-height: 1.55; }
+
+.stats { display: flex; gap: 12px; justify-content: center; margin: 24px 0 32px; flex-wrap: wrap; }
+.stat { background: var(--card); border: 1.5px solid #E8DFC8; border-radius: 12px; padding: 14px 20px; text-align: center; min-width: 110px; }
+.stat .num { font-size: 24px; font-weight: 700; color: var(--title); }
+.stat .lbl { font-size: 11px; color: var(--body2); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+
+.sec-header { display: flex; align-items: center; gap: 8px; margin: 32px 0 16px; }
+.sec-header h2 { font-size: 17px; color: var(--title); font-weight: 700; white-space: nowrap; }
+.sec-line { flex: 1; height: 1.5px; background: #E8DFC8; }
+
+.core-card {
+  background: var(--card); border: 2px solid var(--a1d); border-radius: 16px;
+  padding: 24px 20px; margin-bottom: 24px; position: relative; overflow: hidden;
+}
+.core-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gold); }
+.core-card .label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--a1d); margin-bottom: 8px; }
+.core-card h3 { font-size: 19px; color: var(--title); font-weight: 700; margin-bottom: 6px; }
+.core-card .desc { font-size: 14px; color: var(--body2); line-height: 1.55; margin-bottom: 16px; }
+.core-card .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.core-card .pill { font-size: 11px; background: #F4EFE4; border: 1px solid #E8DFC8; border-radius: 99px; padding: 4px 12px; color: var(--body); }
+
+.bonus-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+.bonus-card {
+  background: var(--card); border: 1.5px solid #E8DFC8; border-radius: 12px;
+  padding: 16px 18px; display: flex; align-items: center; gap: 14px;
+}
+.bonus-card .icon { font-size: 24px; flex-shrink: 0; }
+.bonus-card .info { flex: 1; }
+.bonus-card .info .label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--a1d); margin-bottom: 2px; }
+.bonus-card .info h4 { font-size: 14px; color: var(--title); font-weight: 600; margin-bottom: 2px; }
+.bonus-card .info p { font-size: 12px; color: var(--body2); }
+
+.btn-dl {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--dark);
+  font-size: 13px; font-weight: 700; padding: 10px 18px;
+  border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
+  flex-shrink: 0; white-space: nowrap; transition: opacity .15s;
+}
+.btn-dl:hover { opacity: .85; }
+.btn-dl svg { width: 15px; height: 15px; flex-shrink: 0; }
+.btn-dl-lg {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; background: var(--gold); color: var(--dark);
+  font-size: 15px; font-weight: 700; padding: 14px 20px;
+  border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
+  transition: opacity .15s;
+}
+.btn-dl-lg:hover { opacity: .85; }
+.btn-dl-lg svg { width: 18px; height: 18px; }
+
+.steps { background: #fff; border: 1.5px solid #E8DFC8; border-radius: 12px; padding: 20px; margin-bottom: 32px; }
+.steps h3 { font-size: 15px; color: var(--title); margin-bottom: 14px; font-weight: 700; }
+.step-row { display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; }
+.step-row:last-child { margin-bottom: 0; }
+.step-num { flex-shrink: 0; width: 26px; height: 26px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--dark); margin-top: 2px; }
+.step-row p { font-size: 13px; color: var(--body); line-height: 1.55; }
+
+.footer-note { text-align: center; font-size: 13px; color: var(--body2); line-height: 1.6; padding: 20px 0; border-top: 1px solid #E8DFC8; margin-top: 20px; }
+
+svg { display: block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge-top">✅ Osto vahvistettu</div>
+    <h1>Jigimestari — 80 Suunnitelmaa Verstasjiigeille<br>+ 3 ilmaista bonusta</h1>
+    <p>Kiitos! Kaikki materiaalisi ovat valmiita ladattavaksi alla.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">80</div><div class="lbl">Suunnitelmaa</div></div>
+    <div class="stat"><div class="num">3</div><div class="lbl">Bonusopasta</div></div>
+    <div class="stat"><div class="num">∞</div><div class="lbl">Pysyvä pääsy</div></div>
+  </div>
+
+  <div class="sec-header"><div class="sec-line"></div><h2>🔨 Päätuote</h2><div class="sec-line"></div></div>
+
+  <div class="core-card">
+    <div class="label">Pääopas</div>
+    <h3>80 Suunnitelmaa Verstasjiigeille</h3>
+    <p class="desc">80 valmista jiigisuunnitelmaa mitoilla, materiaalilistan ja kokoonpano-ohjeineen. PDF-muoto — tulosta ja käytä verstaalla.</p>
+    <div class="meta">
+      <span class="pill">📐 80 suunnitelmaa</span>
+      <span class="pill">🔨 Mitat valmiina</span>
+      <span class="pill">🖨️ PDF · Tulosta</span>
+      <span class="pill">📏 A4-formaatti</span>
+    </div>
+    <a class="btn-dl-lg" href="../../mistr-fi/principal-80-suunnitelmaa.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Lataa opas (PDF)
+    </a>
+  </div>
+
+  <div class="sec-header"><div class="sec-line"></div><h2>🎁 Ilmaiset bonuksesi</h2><div class="sec-line"></div></div>
+
+  <div class="bonus-list">
+    <div class="bonus-card">
+      <div class="icon">🔧</div>
+      <div class="info">
+        <div class="label">Bonus 1</div>
+        <h4>Ensimmäiset 10 Jiigiäsi</h4>
+        <p>Aloittelijan opas 10 jiigiin. Helpoin tapa aloittaa jiigien rakentaminen.</p>
+      </div>
+      <a class="btn-dl" href="../../mistr-fi/ob1-ensimmaiset-10-jigia.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Lataa
+      </a>
+    </div>
+    <div class="bonus-card">
+      <div class="icon">🌲</div>
+      <div class="info">
+        <div class="label">Bonus 2</div>
+        <h4>Puulajien Viiteopas</h4>
+        <p>8 puulajia — ominaisuudet, käyttö, hankintapaikat Suomessa.</p>
+      </div>
+      <a class="btn-dl" href="../../mistr-fi/ob2-puulajit-opas.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Lataa
+      </a>
+    </div>
+    <div class="bonus-card">
+      <div class="icon">📖</div>
+      <div class="info">
+        <div class="label">Bonus 3</div>
+        <h4>Puuseppien Sanasto</h4>
+        <p>150 puutyötermiä suomeksi, englanniksi ja saksaksi.</p>
+      </div>
+      <a class="btn-dl" href="../../mistr-fi/ob3-puuseppien-sanasto.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Lataa
+      </a>
+    </div>
+  </div>
+
+  <div class="steps">
+    <h3>📋 Miten pääsen alkuun?</h3>
+    <div class="step-row"><div class="step-num">1</div><p>Lataa <strong>pääopas (PDF)</strong> yllä olevasta napista.</p></div>
+    <div class="step-row"><div class="step-num">2</div><p>Tulosta suunnitelmat tai avaa ne verstaalla tabletilla.</p></div>
+    <div class="step-row"><div class="step-num">3</div><p>Lataa bonukset — ne täydentävät pääoppaan (puulajit, sanasto, ensijiigit).</p></div>
+    <div class="step-row"><div class="step-num">4</div><p>Rakenna ensimmäinen jiigisi. Verstaasi muuttuu kun jiigit hoitavat tarkkuuden puolestasi.</p></div>
+  </div>
+
+  <div class="footer-note">
+    Tallenna tämä sivu kirjanmerkkeihin pysyvää käyttöä varten.<br>
+    <strong>Jigimestari · 80 Suunnitelmaa Verstasjiigeille</strong>
+  </div>
+
+</div>
+</body>
+</html>
